@@ -6,3 +6,7 @@ scripts/__pycache__/
 .cache/
 tabpfn-v2.5-classifier-v2.5_default.ckpt
 .claude
+paper/
+.push_*.log
+LTDNA_MLtoPeak.ipynb
+model_tabpfn_*_v3.pkl
