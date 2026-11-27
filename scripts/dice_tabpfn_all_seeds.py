@@ -104,7 +104,7 @@ STRATEGY_KEYS = {
 
 N_CFS = 4                    # counterfactuals per (query, target) pair
 N_SAMPLES_PER_CLASS = 3       # query instances per class
-DICE_METHOD = 'random'
+DICE_METHOD = 'kdtree'        # random or kdtree
 
 sns.set_style("whitegrid")
 plt.rcParams['figure.dpi'] = 150
@@ -128,7 +128,7 @@ def model_name_for(strategy):
 # ---------------------------------------------------------------------------
 def load_data(seed):
     df = pd.read_csv(DATA_FILE)
-    drop_cols = ['sample', 'PoI']
+    drop_cols = ['sample']
     X = df.drop(columns=[c for c in drop_cols if c in df.columns])
     y = X[OUTCOME_COL]
     X_features = X.drop(columns=[OUTCOME_COL])

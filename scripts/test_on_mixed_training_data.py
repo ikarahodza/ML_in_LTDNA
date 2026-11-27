@@ -56,7 +56,7 @@ print("=" * 70)
 print("\n[1/5] Loading data...")
 
 df = pd.read_csv(PROJECT_ROOT / "Mixed_Training_Data.csv")
-drop_cols = ['sample', 'PoI', 'Classification']
+drop_cols = ['sample', 'Classification']
 X = df.drop(columns=[c for c in drop_cols if c in df.columns], errors='ignore')
 y_raw = df['Classification']
 

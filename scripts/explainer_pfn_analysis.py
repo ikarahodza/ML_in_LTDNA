@@ -41,7 +41,7 @@ def main():
     
     # Assuming the target column is 'Classification' and others are features
     # Adjust if your data has a different structure
-    features = data.drop(columns=['sample', 'PoI', 'Classification'])
+    features = data.drop(columns=['sample', 'Classification'])
     target = data['Classification']
 
     # For demonstration, we'll use a subset of the data

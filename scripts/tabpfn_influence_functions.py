@@ -66,7 +66,7 @@ OUT_DIR.mkdir(exist_ok=True)
 # ── Load data ─────────────────────────────────────────────────────────────────
 print("Loading data ...")
 data       = pd.read_csv(DATA_PATH)
-features   = data.drop(columns=["sample", "PoI", "Classification"])
+features   = data.drop(columns=["sample", "Classification"])
 target     = data["Classification"]
 feat_names = features.columns.tolist()
 

@@ -47,7 +47,7 @@ print(f"CV Folds: {CV_FOLDS}")
 # Load data
 print("\n[1/5] Loading data...")
 df = pd.read_csv(DATA_FILE)
-X = df.drop(['sample', 'PoI', 'Classification'], axis=1)
+X = df.drop(['sample', 'Classification'], axis=1)
 y_raw = df['Classification']
 
 le = LabelEncoder()

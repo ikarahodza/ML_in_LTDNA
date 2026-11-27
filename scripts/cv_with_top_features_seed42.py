@@ -312,7 +312,7 @@ def main(top_n=20):
     # Load data
     print("\n[1/6] Loading data...")
     df = pd.read_csv(DATA_FILE)
-    X = df.drop(['sample', 'PoI', 'Classification'], axis=1)
+    X = df.drop(['sample', 'Classification'], axis=1)
     y_raw = df['Classification']
     
     le = LabelEncoder()

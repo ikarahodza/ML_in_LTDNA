@@ -78,7 +78,7 @@ def load_data():
     print(f"\n[1/5] Loading {DATASET_TYPE.upper()} dataset...")
     df = pd.read_csv(DATA_FILE)
 
-    drop_cols = ['sample', 'PoI', 'Classification']
+    drop_cols = ['sample', 'Classification']
     X = df.drop(columns=[c for c in drop_cols if c in df.columns])
     y = df['Classification']
 

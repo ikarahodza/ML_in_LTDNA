@@ -54,7 +54,7 @@ print("=" * 60)
 # ── 1. Load and split data (same split as training) ───────────────────────────
 print(f"\n[1/4] Loading data...")
 df   = pd.read_csv(DATA_FILE)
-X    = df.drop(columns=['sample', 'PoI', 'Classification'])
+X    = df.drop(columns=['sample', 'Classification'])
 y    = df['Classification']
 le   = LabelEncoder()
 y_enc = le.fit_transform(y)

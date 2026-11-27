@@ -37,7 +37,7 @@ def load_data():
     df = pd.read_csv(DATA_FILE)
     
     # Drop non-feature columns and split
-    drop_cols = ['sample', 'PoI', 'Classification']
+    drop_cols = ['sample', 'Classification']
     X = df.drop(columns=[c for c in drop_cols if c in df.columns])
     y = df['Classification']
     

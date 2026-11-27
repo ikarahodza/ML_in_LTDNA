@@ -51,9 +51,9 @@ print("Loading model and data …")
 model = joblib.load(MODEL_PATH)
 
 data     = pd.read_csv(DATA_PATH)
-features = data.drop(columns=["sample", "PoI", "Classification"])
+features = data.drop(columns=["sample", "Classification"])
 target   = data["Classification"]
-feat_names = features.columns.tolist()   # 305 feature names
+feat_names = features.columns.tolist()   # 306 feature names
 
 # Use first N_TRAIN rows as context, next N_TEST as queries
 X_ctx  = features.iloc[:N_TRAIN].to_numpy(dtype=float)

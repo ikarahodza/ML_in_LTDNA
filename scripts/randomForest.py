@@ -45,7 +45,7 @@ OUTPUT_MODEL_PATH = "trained_rf_model.pkl"
 
 FEATURE_COLUMNS = None  
 
-DROP_COLUMNS = ['sample', 'PoI']
+DROP_COLUMNS = ['sample']
 
 # Train/test split ratio
 TEST_SIZE = 0.2

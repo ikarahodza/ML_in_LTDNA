@@ -62,7 +62,7 @@ print(f"{'='*60}\n")
 df_m = pd.read_csv(DATA_FILE)
 original_data = df_m.copy()
 
-X = df_m.drop(['sample', 'PoI', 'Classification'], axis=1)
+X = df_m.drop(['sample', 'Classification'], axis=1)
 y_raw = df_m['Classification']
 
 le = LabelEncoder()

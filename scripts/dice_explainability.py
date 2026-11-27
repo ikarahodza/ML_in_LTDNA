@@ -83,7 +83,7 @@ def load_data():
     print(f"\n[1/4] Loading {DATASET_TYPE.upper()} dataset...")
     df = pd.read_csv(DATA_FILE)
 
-    drop_cols = ['sample', 'PoI']
+    drop_cols = ['sample']
     X = df.drop(columns=[c for c in drop_cols if c in df.columns])
     # Keep Classification as a column (DiCE needs it in the dataframe)
     y = X[OUTCOME_COL]

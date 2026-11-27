@@ -48,7 +48,7 @@ data_path     = os.path.join(ROOT, 'Input_Data-Mix-train.csv')
 if os.path.exists(rf_model_path) and os.path.exists(data_path):
     print("Computing RF SHAP from saved model...")
     raw = pd.read_csv(data_path)
-    X   = raw.drop(['sample', 'PoI', 'Classification'], axis=1)
+    X   = raw.drop(['sample', 'Classification'], axis=1)
     from sklearn.model_selection import train_test_split
     from sklearn.preprocessing import LabelEncoder
     y   = LabelEncoder().fit_transform(raw['Classification'])
