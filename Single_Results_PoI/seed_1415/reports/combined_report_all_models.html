@@ -2,7 +2,7 @@
 <head><meta charset="utf-8"><title>Combined Comparison Report</title></head>
 <body>
 <h1>Combined Comparison Report</h1>
-<div>Generated: 2026-09-09 10:29:59</div>
+<div>Generated: 2026-11-27 16:07:29</div>
 <h2>Model: extratrees</h2>
 <table border="1" cellpadding="6" cellspacing="0">
 <tr><th>Strategy</th><th>Accuracy</th><th>Balanced Accuracy</th><th>F1 (macro)</th><th>MSE</th><th>Log Loss</th><th>Informedness</th><th>Markedness</th></tr>
@@ -95,11 +95,11 @@
 <h2>Model: logistic_regression</h2>
 <table border="1" cellpadding="6" cellspacing="0">
 <tr><th>Strategy</th><th>Accuracy</th><th>Balanced Accuracy</th><th>F1 (macro)</th><th>MSE</th><th>Log Loss</th><th>Informedness</th><th>Markedness</th></tr>
-<tr><td>Original</td><td>0.975</td><td>0.9807692307692308</td><td>0.9780952380952381</td><td>0.025</td><td>0.901091334727929</td><td>0.9724358974358975</td><td>0.9683441558441559</td></tr>
-<tr><td>SMOTE</td><td>0.975</td><td>0.9807692307692308</td><td>0.9780952380952381</td><td>0.025</td><td>0.901091334727929</td><td>0.9724358974358975</td><td>0.9683441558441559</td></tr>
-<tr><td>RandomOverSampler</td><td>0.975</td><td>0.9807692307692308</td><td>0.9780952380952381</td><td>0.025</td><td>0.901091334727929</td><td>0.9724358974358975</td><td>0.9683441558441559</td></tr>
-<tr><td>RandomUnderSampler</td><td>0.95</td><td>0.9615384615384616</td><td>0.9480311355311355</td><td>0.125</td><td>1.8021826694558576</td><td>0.9458521870286577</td><td>0.9243170622480967</td></tr>
-<tr><td>ClassWeights</td><td>0.975</td><td>0.9807692307692308</td><td>0.9780952380952381</td><td>0.025</td><td>0.901091334727929</td><td>0.9724358974358975</td><td>0.9683441558441559</td></tr>
+<tr><td>Original</td><td>0.95</td><td>0.9615384615384616</td><td>0.9480311355311355</td><td>0.125</td><td>0.07793888046137708</td><td>0.9458521870286577</td><td>0.9243170622480967</td></tr>
+<tr><td>SMOTE</td><td>0.975</td><td>0.9807692307692308</td><td>0.9780952380952381</td><td>0.025</td><td>0.056990243444631175</td><td>0.9724358974358975</td><td>0.9683441558441559</td></tr>
+<tr><td>RandomOverSampler</td><td>0.975</td><td>0.9807692307692308</td><td>0.9780952380952381</td><td>0.025</td><td>0.04998099734310303</td><td>0.9724358974358975</td><td>0.9683441558441559</td></tr>
+<tr><td>RandomUnderSampler</td><td>0.9</td><td>0.9173076923076924</td><td>0.9023272017837235</td><td>0.45</td><td>0.5207482299007189</td><td>0.8843800384875435</td><td>0.8674908424908425</td></tr>
+<tr><td>ClassWeights</td><td>0.95</td><td>0.9615384615384616</td><td>0.9480311355311355</td><td>0.125</td><td>0.10576381349081956</td><td>0.9458521870286577</td><td>0.9243170622480967</td></tr>
 </table>
 <h3>Per-class Recall</h3>
 <table border="1" cellpadding="6" cellspacing="0">
@@ -110,7 +110,7 @@
 <th>Pull_Up</th>
 </tr>
 <tr><td>Original</td>
-<td>0.9230769230769231</td>
+<td>0.8461538461538461</td>
 <td>1.0</td>
 <td>1.0</td>
 <td>1.0</td>
@@ -128,13 +128,13 @@
 <td>1.0</td>
 </tr>
 <tr><td>RandomUnderSampler</td>
-<td>0.8461538461538461</td>
-<td>1.0</td>
+<td>0.7692307692307693</td>
+<td>0.9</td>
 <td>1.0</td>
 <td>1.0</td>
 </tr>
 <tr><td>ClassWeights</td>
-<td>0.9230769230769231</td>
+<td>0.8461538461538461</td>
 <td>1.0</td>
 <td>1.0</td>
 <td>1.0</td>
@@ -143,10 +143,10 @@
 <h2>Model: mlp</h2>
 <table border="1" cellpadding="6" cellspacing="0">
 <tr><th>Strategy</th><th>Accuracy</th><th>Balanced Accuracy</th><th>F1 (macro)</th><th>MSE</th><th>Log Loss</th><th>Informedness</th><th>Markedness</th></tr>
-<tr><td>Original</td><td>0.85</td><td>0.8621794871794872</td><td>0.8393056219143176</td><td>0.5</td><td>5.406548008367573</td><td>0.8138529151713736</td><td>0.80340752997003</td></tr>
-<tr><td>SMOTE</td><td>0.9</td><td>0.9230769230769231</td><td>0.8961038961038961</td><td>0.25</td><td>3.604365338911715</td><td>0.8917043740573152</td><td>0.8635752688172044</td></tr>
-<tr><td>RandomOverSampler</td><td>0.875</td><td>0.8814102564102564</td><td>0.8642444512009729</td><td>0.275</td><td>4.505456673639644</td><td>0.8417043740573151</td><td>0.8310452987872343</td></tr>
-<tr><td>RandomUnderSampler</td><td>0.75</td><td>0.7712703962703963</td><td>0.7521795942848575</td><td>0.9</td><td>9.010913347279288</td><td>0.6896104909289493</td><td>0.7164919945250828</td></tr>
+<tr><td>Original</td><td>0.825</td><td>0.8423076923076923</td><td>0.8232600732600732</td><td>0.6</td><td>0.8538538907846391</td><td>0.7825826528666285</td><td>0.7841566113624937</td></tr>
+<tr><td>SMOTE</td><td>0.825</td><td>0.8538461538461539</td><td>0.8273291925465838</td><td>0.525</td><td>0.49022228277076724</td><td>0.7953343966528552</td><td>0.7583333333333333</td></tr>
+<tr><td>RandomOverSampler</td><td>0.875</td><td>0.8865384615384615</td><td>0.8708369635479609</td><td>0.35</td><td>0.7051597249824383</td><td>0.8446933710118294</td><td>0.836959336959337</td></tr>
+<tr><td>RandomUnderSampler</td><td>0.8</td><td>0.8253496503496504</td><td>0.8043823326432022</td><td>0.975</td><td>0.7824087885932478</td><td>0.7585684167834268</td><td>0.7434352106227107</td></tr>
 </table>
 <h3>Per-class Recall</h3>
 <table border="1" cellpadding="6" cellspacing="0">
@@ -157,38 +157,38 @@
 <th>Pull_Up</th>
 </tr>
 <tr><td>Original</td>
-<td>0.6153846153846154</td>
+<td>0.7692307692307693</td>
+<td>0.6</td>
 <td>1.0</td>
-<td>0.8333333333333334</td>
 <td>1.0</td>
 </tr>
 <tr><td>SMOTE</td>
-<td>0.6923076923076923</td>
-<td>1.0</td>
+<td>0.6153846153846154</td>
+<td>0.8</td>
 <td>1.0</td>
 <td>1.0</td>
 </tr>
 <tr><td>RandomOverSampler</td>
-<td>0.6923076923076923</td>
+<td>0.8461538461538461</td>
+<td>0.7</td>
 <td>1.0</td>
-<td>0.8333333333333334</td>
 <td>1.0</td>
 </tr>
 <tr><td>RandomUnderSampler</td>
-<td>0.6153846153846154</td>
+<td>0.6923076923076923</td>
+<td>0.7</td>
 <td>1.0</td>
-<td>0.8333333333333334</td>
-<td>0.6363636363636364</td>
+<td>0.9090909090909091</td>
 </tr>
 </table>
 <h2>Model: svm</h2>
 <table border="1" cellpadding="6" cellspacing="0">
 <tr><th>Strategy</th><th>Accuracy</th><th>Balanced Accuracy</th><th>F1 (macro)</th><th>MSE</th><th>Log Loss</th><th>Informedness</th><th>Markedness</th></tr>
-<tr><td>Original</td><td>0.25</td><td>0.25</td><td>0.1</td><td>1.575</td><td>1.5122650467955077</td><td>0.0</td><td>-0.375</td></tr>
-<tr><td>SMOTE</td><td>0.25</td><td>0.25</td><td>0.1</td><td>1.575</td><td>1.3954733187688715</td><td>0.0</td><td>-0.375</td></tr>
-<tr><td>RandomOverSampler</td><td>0.275</td><td>0.25</td><td>0.10784313725490197</td><td>4.075</td><td>1.3850682652756665</td><td>0.0</td><td>-0.3625</td></tr>
-<tr><td>RandomUnderSampler</td><td>0.275</td><td>0.25</td><td>0.10784313725490197</td><td>4.075</td><td>1.5408952284954922</td><td>0.0</td><td>-0.3625</td></tr>
-<tr><td>ClassWeights</td><td>0.25</td><td>0.25</td><td>0.1</td><td>1.575</td><td>1.478383400787063</td><td>0.0</td><td>-0.375</td></tr>
+<tr><td>Original</td><td>0.9</td><td>0.9173076923076924</td><td>0.9023272017837235</td><td>0.45</td><td>0.33237635147676026</td><td>0.8843800384875435</td><td>0.8674908424908425</td></tr>
+<tr><td>SMOTE</td><td>0.875</td><td>0.9003496503496504</td><td>0.8799787169352387</td><td>0.475</td><td>0.265379070015279</td><td>0.8593760195180074</td><td>0.8429873796948324</td></tr>
+<tr><td>RandomOverSampler</td><td>0.9</td><td>0.9057692307692308</td><td>0.907420814479638</td><td>0.525</td><td>0.22636987477884918</td><td>0.8712864721485412</td><td>0.9016774891774892</td></tr>
+<tr><td>RandomUnderSampler</td><td>0.8</td><td>0.8288461538461538</td><td>0.8091596512649144</td><td>0.9</td><td>0.5133012088887094</td><td>0.7617230977271545</td><td>0.767349110343062</td></tr>
+<tr><td>ClassWeights</td><td>0.825</td><td>0.8561188811188811</td><td>0.8342888995062908</td><td>0.6</td><td>0.3092264446929201</td><td>0.7981912272987324</td><td>0.7884456400081401</td></tr>
 </table>
 <h3>Per-class Recall</h3>
 <table border="1" cellpadding="6" cellspacing="0">
@@ -199,34 +199,34 @@
 <th>Pull_Up</th>
 </tr>
 <tr><td>Original</td>
-<td>0.0</td>
+<td>0.7692307692307693</td>
+<td>0.9</td>
 <td>1.0</td>
-<td>0.0</td>
-<td>0.0</td>
+<td>1.0</td>
 </tr>
 <tr><td>SMOTE</td>
-<td>0.0</td>
+<td>0.6923076923076923</td>
 <td>1.0</td>
-<td>0.0</td>
-<td>0.0</td>
+<td>1.0</td>
+<td>0.9090909090909091</td>
 </tr>
 <tr><td>RandomOverSampler</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0.0</td>
+<td>0.9230769230769231</td>
+<td>0.7</td>
+<td>1.0</td>
 <td>1.0</td>
 </tr>
 <tr><td>RandomUnderSampler</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0.0</td>
+<td>0.6153846153846154</td>
+<td>0.7</td>
+<td>1.0</td>
 <td>1.0</td>
 </tr>
 <tr><td>ClassWeights</td>
-<td>0.0</td>
+<td>0.6153846153846154</td>
+<td>0.9</td>
 <td>1.0</td>
-<td>0.0</td>
-<td>0.0</td>
+<td>0.9090909090909091</td>
 </tr>
 </table>
 <h2>Model: xgboost</h2>

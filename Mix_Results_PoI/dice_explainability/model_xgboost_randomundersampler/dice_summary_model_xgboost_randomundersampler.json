@@ -2,27 +2,27 @@
   "model": "model_xgboost_randomundersampler",
   "total_counterfactuals": 144,
   "top10_features_by_change_magnitude": {
-    "C3_DownStream_3": 2192.8308518159724,
-    "C2_DownStream_5": 2179.2480314293052,
-    "UpStream_31": 2013.046717177639,
-    "C2_UpStream_9": 1860.5572940434447,
-    "C5_DownStream_1": 1855.738870960417,
-    "UpStream_97": 1758.4552023622919,
-    "UpStream_12": 1697.5435664385416,
-    "C1_UpStream_4": 1660.5553527078473,
-    "C2_DownStream_4": 1351.7693522200693,
-    "C1_UpStream_9": 1333.8171657815278
+    "UpStream_18": 1996.8921078680553,
+    "C3_DownStream_2": 1830.638392173861,
+    "C2_DownStream_5": 1738.3067172409724,
+    "UpStream_97": 1687.6809006752087,
+    "DownStream_71": 1627.3381099583335,
+    "DownStream_52": 1530.8137769409723,
+    "C5_DownStream_4": 1378.8796763134026,
+    "UpStream_60": 1363.3247079222224,
+    "C1_UpStream_9": 1272.9911455034028,
+    "UpStream_50": 1253.0565788809026
   },
   "top10_features_by_change_frequency": {
     "DownStream_52": 0.3263888888888889,
-    "UpStream_97": 0.3125,
-    "UpStream_63": 0.2708333333333333,
-    "C2_DownStream_5": 0.2013888888888889,
-    "UpStream_98": 0.1527777777777778,
-    "DownStream_20": 0.13194444444444445,
-    "C1_DownStream_9": 0.125,
-    "DownStream_6": 0.125,
-    "C1_UpStream_4": 0.125,
-    "UpStream_66": 0.11805555555555555
+    "UpStream_97": 0.2708333333333333,
+    "UpStream_63": 0.16666666666666666,
+    "C2_DownStream_5": 0.13194444444444445,
+    "DownStream_57": 0.13194444444444445,
+    "C1_UpStream_1": 0.11805555555555555,
+    "UpStream_50": 0.11805555555555555,
+    "C5_DownStream_4": 0.11805555555555555,
+    "UpStream_18": 0.1111111111111111,
+    "DownStream_91": 0.1111111111111111
   }
 }

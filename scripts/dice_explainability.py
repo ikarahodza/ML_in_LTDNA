@@ -46,12 +46,12 @@ DATASET_TYPE = DATASET_TYPE.lower()
 
 if DATASET_TYPE == 'mix':
     DATA_FILE = 'Input_Data-Mix-train.csv'
-    MODELS_DIR = 'Mix_Results/models'
-    OUTPUT_DIR = 'Mix_Results/dice_explainability'
+    MODELS_DIR = 'Mix_Results_PoI/models'
+    OUTPUT_DIR = 'Mix_Results_PoI/dice_explainability'
 elif DATASET_TYPE == 'single':
     DATA_FILE = 'Input_Data-Single-train.csv'
-    MODELS_DIR = 'Single_Results/models'
-    OUTPUT_DIR = 'Single_Results/dice_explainability'
+    MODELS_DIR = 'Single_Results_PoI/models'
+    OUTPUT_DIR = 'Single_Results_PoI/dice_explainability'
 else:
     print(f"Error: Unknown dataset type '{DATASET_TYPE}'. Use 'mix' or 'single'.")
     sys.exit(1)

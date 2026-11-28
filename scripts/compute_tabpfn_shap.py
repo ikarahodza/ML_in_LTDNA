@@ -30,7 +30,12 @@ from tabpfn import TabPFNClassifier
 import warnings
 warnings.filterwarnings('ignore')
 
-DATASET_TYPE   = sys.argv[1].lower() if len(sys.argv) > 1 else 'mix'
+_args = [a for a in sys.argv[1:] if not a.startswith('-')]
+DATASET_TYPE   = _args[0].lower() if _args else 'mix'
+SEED = 42
+if '--seed' in sys.argv:
+    SEED = int(sys.argv[sys.argv.index('--seed') + 1])
+SEED_SUBDIR    = '' if SEED == 42 else f'seed_{SEED}_v35/'
 TABPFN_MODEL   = 'tabpfn-v3.5-20260909.safetensors'
 BACKGROUND_N   = 3    # KernelExplainer background samples (TabPFN is slow)
 TEST_N         = 3    # test samples to explain
@@ -38,10 +43,10 @@ NSAMPLES       = 50   # SHAP perturbations per sample
 
 if DATASET_TYPE == 'mix':
     DATA_FILE = 'Input_Data-Mix-train.csv'
-    OUT_BASE  = Path('Mix_Results_PoI/shap_explainability')
+    OUT_BASE  = Path(f'Mix_Results_PoI/{SEED_SUBDIR}shap_explainability')
 else:
     DATA_FILE = 'Input_Data-Single-train.csv'
-    OUT_BASE  = Path('Single_Results_PoI/shap_explainability')
+    OUT_BASE  = Path(f'Single_Results_PoI/{SEED_SUBDIR}shap_explainability')
 
 MODEL_NAME = 'model_tabpfn_original_v35'
 OUT_DIR    = OUT_BASE / MODEL_NAME
@@ -60,7 +65,7 @@ le   = LabelEncoder()
 y_enc = le.fit_transform(y)
 
 X_train, X_test, y_train, y_test = train_test_split(
-    X, y_enc, test_size=0.2, stratify=y_enc, random_state=42
+    X, y_enc, test_size=0.2, stratify=y_enc, random_state=SEED
 )
 print(f"  train={len(X_train)}, test={len(X_test)}, features={X.shape[1]}")
 
@@ -71,7 +76,7 @@ X_test_s  = pd.DataFrame(scaler.transform(X_test),      columns=X_test.columns, 
 
 # ── 3. Fit TabPFN (Original — no resampling) ──────────────────────────────────
 print(f"\n[2/4] Fitting TabPFN-3.5 (Original)...")
-clf = TabPFNClassifier(model_path=TABPFN_MODEL)
+clf = TabPFNClassifier(model_path=TABPFN_MODEL, random_state=SEED)
 clf.fit(X_train_s, y_train)
 ba = __import__('sklearn.metrics', fromlist=['balanced_accuracy_score']).balanced_accuracy_score
 y_pred = clf.predict(X_test_s)
@@ -83,7 +88,7 @@ print(f"\n[3/4] Computing kernel SHAP  "
 print(f"  Expected time: ~{TEST_N * NSAMPLES * 0.5 / 60:.0f}–"
       f"{TEST_N * NSAMPLES * 2 / 60:.0f} min on CPU")
 
-background = shap.sample(X_train_s, BACKGROUND_N, random_state=42)
+background = shap.sample(X_train_s, BACKGROUND_N, random_state=SEED)
 
 def _predict(X_arr):
     return clf.predict_proba(pd.DataFrame(X_arr, columns=X_train_s.columns))

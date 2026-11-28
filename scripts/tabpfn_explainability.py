@@ -24,17 +24,23 @@ import warnings
 warnings.filterwarnings('ignore')
 
 # Configuration
-DATASET_TYPE = sys.argv[1] if len(sys.argv) > 1 else 'mix'
+_args = [a for a in sys.argv[1:] if not a.startswith('-')]
+DATASET_TYPE = _args[0] if _args else 'mix'
 DATASET_TYPE = DATASET_TYPE.lower()
+
+SEED = 42
+if '--seed' in sys.argv:
+    SEED = int(sys.argv[sys.argv.index('--seed') + 1])
+SEED_SUBDIR = '' if SEED == 42 else f'seed_{SEED}_v35/'
 
 if DATASET_TYPE == 'mix':
     DATA_FILE = 'Input_Data-Mix-train.csv'
-    MODELS_DIR = 'Mix_Results_PoI'
-    OUTPUT_DIR = 'Mix_Results_PoI/tabpfn_explainability'
+    MODELS_DIR = f'Mix_Results_PoI/{SEED_SUBDIR}'
+    OUTPUT_DIR = f'Mix_Results_PoI/{SEED_SUBDIR}tabpfn_explainability'
 elif DATASET_TYPE == 'single':
     DATA_FILE = 'Input_Data-Single-train.csv'
-    MODELS_DIR = 'Single_Results_PoI'
-    OUTPUT_DIR = 'Single_Results_PoI/tabpfn_explainability'
+    MODELS_DIR = f'Single_Results_PoI/{SEED_SUBDIR}'
+    OUTPUT_DIR = f'Single_Results_PoI/{SEED_SUBDIR}tabpfn_explainability'
 else:
     print(f"Error: Invalid dataset type '{DATASET_TYPE}'. Use 'mix' or 'single'")
     sys.exit(1)
@@ -58,7 +64,7 @@ def load_data():
     
     from sklearn.model_selection import train_test_split as _tts
     X_train, X_test, y_train, y_test = _tts(
-        X, y, test_size=0.2, stratify=y, random_state=42
+        X, y, test_size=0.2, stratify=y, random_state=SEED
     )
     
     print(f"   Training samples: {len(X_train)}")

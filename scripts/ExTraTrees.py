@@ -11,6 +11,7 @@ from sklearn.preprocessing import LabelEncoder
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, balanced_accuracy_score, f1_score, log_loss, recall_score, mean_squared_error, mean_absolute_error, precision_recall_fscore_support
 from sklearn.ensemble import ExtraTreesClassifier
 from imblearn.over_sampling import SMOTE, RandomOverSampler
+from imblearn.under_sampling import RandomUnderSampler
 import joblib
 import sys
 import helper_functions as hf
@@ -33,7 +34,7 @@ dataset_type = args.dataset.lower()
 RANDOM_SEED = args.seed
 
 # Set paths based on dataset type and seed
-RESULTS_FOLDER = f"{dataset_type.capitalize()}_Results"
+RESULTS_FOLDER = f"{dataset_type.capitalize()}_Results_PoI"
 if RANDOM_SEED != 42:
     # Store in seed-specific subfolder
     SEED_FOLDER = f"seed_{RANDOM_SEED}"
@@ -76,7 +77,7 @@ X_train, X_test, y_train, y_test, train_idx, test_idx = train_test_split(
 
 # Use shared helpers from `helper_functions.py` as `hf`
 
-def train_eval_plot(X_tr, y_tr, title, strategy_name, n_estimators=100):
+def train_eval_plot(X_tr, y_tr, title, strategy_name, n_estimators=100, class_weight=None):
     """
     Train and evaluate ExtraTrees model
     n_estimators is reduced for resampling strategies to avoid memory issues
@@ -84,6 +85,7 @@ def train_eval_plot(X_tr, y_tr, title, strategy_name, n_estimators=100):
     model = ExtraTreesClassifier(
         n_estimators=n_estimators,
         max_depth=None,
+        class_weight=class_weight,
         random_state=RANDOM_SEED,
         n_jobs=-1
     )
@@ -149,18 +151,20 @@ def train_eval_plot(X_tr, y_tr, title, strategy_name, n_estimators=100):
     return model, assets
 
 strategies = {
-    "Original": (X_train, y_train, 100),  # Full model for original data
-    "SMOTE": (SMOTE(random_state=RANDOM_SEED).fit_resample(X_train, y_train) + (50,)),  # Reduced for memory
-    "RandomOverSampler": (RandomOverSampler(random_state=RANDOM_SEED).fit_resample(X_train, y_train) + (50,))  # Reduced for memory
+    "Original": (X_train, y_train, 100, None),  # Full model for original data
+    "SMOTE": (SMOTE(random_state=RANDOM_SEED).fit_resample(X_train, y_train) + (50, None)),  # Reduced for memory
+    "RandomOverSampler": (RandomOverSampler(random_state=RANDOM_SEED).fit_resample(X_train, y_train) + (50, None)),  # Reduced for memory
+    "RandomUnderSampler": (RandomUnderSampler(random_state=RANDOM_SEED).fit_resample(X_train, y_train) + (100, None)),
+    "ClassWeights": (X_train, y_train, 100, 'balanced'),
 }
 
 models = {}
 assets = {}
 for name, strategy_data in strategies.items():
-    X_tr, y_tr, n_estimators = strategy_data
+    X_tr, y_tr, n_estimators, class_weight = strategy_data
     safe_name = f"{MODEL_NAME}_{name.replace(' ', '_').lower()}"
     print(f"\n==== Running strategy: {name} (n_estimators={n_estimators}) ====")
-    model, asset = train_eval_plot(X_tr, y_tr, title=name, strategy_name=safe_name, n_estimators=n_estimators)
+    model, asset = train_eval_plot(X_tr, y_tr, title=name, strategy_name=safe_name, n_estimators=n_estimators, class_weight=class_weight)
     models[name] = model
     assets[name] = asset
 

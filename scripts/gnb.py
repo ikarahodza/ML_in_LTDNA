@@ -10,6 +10,7 @@ from sklearn.metrics import (
     precision_recall_fscore_support
 )
 from imblearn.over_sampling import SMOTE, RandomOverSampler
+from imblearn.under_sampling import RandomUnderSampler
 import joblib
 import os
 import argparse
@@ -35,7 +36,7 @@ RANDOM_SEED = args.seed
 
 
 # Set paths based on dataset type and seed
-RESULTS_FOLDER = f"{dataset_type.capitalize()}_Results"
+RESULTS_FOLDER = f"{dataset_type.capitalize()}_Results_PoI"
 if RANDOM_SEED != 42:
     # Store in seed-specific subfolder
     SEED_FOLDER = f"seed_{RANDOM_SEED}"
@@ -151,7 +152,8 @@ def train_gnb_pipeline(X_train, y_train, X_test, y_test, feature_names, strategy
 strategies = {
     "Original": (X_train, y_train),
     "SMOTE": SMOTE(random_state=RANDOM_SEED).fit_resample(X_train, y_train),
-    "RandomOverSampler": RandomOverSampler(random_state=RANDOM_SEED).fit_resample(X_train, y_train)
+    "RandomOverSampler": RandomOverSampler(random_state=RANDOM_SEED).fit_resample(X_train, y_train),
+    "RandomUnderSampler": RandomUnderSampler(random_state=RANDOM_SEED).fit_resample(X_train, y_train),
 }
 
 models = {}

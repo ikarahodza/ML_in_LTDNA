@@ -1,28 +1,28 @@
 {
   "model": "model_randomforest_original",
-  "total_counterfactuals": 124,
+  "total_counterfactuals": 120,
   "top10_features_by_change_magnitude": {
-    "DownStream_71": 5437.071090601291,
-    "C5_DownStream_2": 5328.323528378145,
-    "UpStream_99": 4906.616466407823,
-    "C5_UpStream_10": 4386.785494941129,
-    "C5_DownStream_1": 4103.308772613306,
-    "UpStream_11": 3775.3412686140327,
-    "C4": 3731.890412066129,
-    "C2_DownStream_1": 3659.9732875197574,
-    "C3_DownStream_3": 3659.7769313523063,
-    "C3_DownStream_1": 3449.2644231755
+    "DownStream_70": 4883.5823547909995,
+    "C1_UpStream_7": 4779.52931169525,
+    "UpStream_15": 4656.415812646501,
+    "C5_UpStream_10": 4568.530343752082,
+    "C2_DownStream_4": 4552.679833146167,
+    "C2_DownStream_1": 4493.840172897334,
+    "UpStream_100": 4095.912878975667,
+    "UpStream_17": 3711.227187020125,
+    "C1_UpStream_5": 3699.2215233656666,
+    "C4_UpStream_9": 3444.903715151333
   },
   "top10_features_by_change_frequency": {
-    "UpStream_99": 0.3467741935483871,
-    "DownStream_42": 0.29838709677419356,
-    "UpStream_57": 0.2903225806451613,
-    "UpStream_14": 0.2903225806451613,
-    "UpStream_98": 0.28225806451612906,
-    "DownStream_47": 0.28225806451612906,
-    "C5_DownStream_2": 0.28225806451612906,
-    "DownStream_37": 0.27419354838709675,
-    "DownStream_95": 0.2661290322580645,
-    "DownStream_6": 0.2661290322580645
+    "DownStream_50": 0.3333333333333333,
+    "DownStream_38": 0.325,
+    "DownStream_6": 0.31666666666666665,
+    "UpStream_15": 0.30833333333333335,
+    "DownStream_60": 0.2916666666666667,
+    "DownStream_55": 0.2916666666666667,
+    "C2_DownStream_4": 0.2833333333333333,
+    "DownStream_82": 0.2833333333333333,
+    "UpStream_61": 0.275,
+    "UpStream_17": 0.275
   }
 }

@@ -161,7 +161,7 @@ def train_tabpfn_pipeline(X_train, y_train, X_test, y_test, strategy_name="Origi
 
     model_path = os.path.join(MODEL_DIR, f'model_{safe_name}.pkl')
     os.makedirs(MODEL_DIR, exist_ok=True)
-    joblib.dump(clf, model_path)
+    joblib.dump(clf, model_path, compress=3)
     print(f"TabPFN model saved to: {model_path}")
 
     assets = {

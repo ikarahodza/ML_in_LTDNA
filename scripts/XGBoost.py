@@ -10,6 +10,8 @@ from sklearn.metrics import (accuracy_score, balanced_accuracy_score, f1_score,
                              precision_recall_fscore_support)
 from xgboost import XGBClassifier
 from imblearn.over_sampling import SMOTE, RandomOverSampler
+from imblearn.under_sampling import RandomUnderSampler
+from sklearn.utils.class_weight import compute_sample_weight
 import joblib
 import os
 import argparse
@@ -36,7 +38,7 @@ RANDOM_SEED = args.seed
 
 
 # Set paths based on dataset type and seed
-RESULTS_FOLDER = f"{dataset_type.capitalize()}_Results"
+RESULTS_FOLDER = f"{dataset_type.capitalize()}_Results_PoI"
 if RANDOM_SEED != 42:
     # Store in seed-specific subfolder
     SEED_FOLDER = f"seed_{RANDOM_SEED}"
@@ -78,12 +80,12 @@ X_train, X_test, y_train, y_test, train_idx, test_idx = train_test_split(
 
 # Use shared helpers from `helper_functions.py` as `hf`
 
-def train_xgb_pipeline(X_train, y_train, X_test, y_test, feature_names, strategy_name="Original"):
+def train_xgb_pipeline(X_train, y_train, X_test, y_test, feature_names, strategy_name="Original", class_weight=None):
     # Split training data for early stopping validation
     X_train_split, X_val_split, y_train_split, y_val_split = train_test_split(
         X_train, y_train, test_size=0.15, random_state=RANDOM_SEED, stratify=y_train
     )
-    
+
     model = XGBClassifier(
         n_estimators=1000,  # Increased for early stopping
         max_depth=6,
@@ -93,8 +95,11 @@ def train_xgb_pipeline(X_train, y_train, X_test, y_test, feature_names, strategy
         early_stopping_rounds=50,  # Early stopping parameter in constructor
         random_state=RANDOM_SEED
     )
+    # XGBClassifier has no class_weight param; emulate cost-sensitive training via sample_weight
+    sample_weight = compute_sample_weight('balanced', y_train_split) if class_weight == 'balanced' else None
     model.fit(
         X_train_split, y_train_split,
+        sample_weight=sample_weight,
         eval_set=[(X_val_split, y_val_split)],
         verbose=False
     )
@@ -202,16 +207,18 @@ def train_xgb_pipeline(X_train, y_train, X_test, y_test, feature_names, strategy
     return model, assets
 
 strategies = {
-    "Original": (X_train, y_train),
-    "SMOTE": SMOTE(random_state=RANDOM_SEED).fit_resample(X_train, y_train),
-    "RandomOverSampler": RandomOverSampler(random_state=RANDOM_SEED).fit_resample(X_train, y_train)
+    "Original": (X_train, y_train, None),
+    "SMOTE": SMOTE(random_state=RANDOM_SEED).fit_resample(X_train, y_train) + (None,),
+    "RandomOverSampler": RandomOverSampler(random_state=RANDOM_SEED).fit_resample(X_train, y_train) + (None,),
+    "RandomUnderSampler": RandomUnderSampler(random_state=RANDOM_SEED).fit_resample(X_train, y_train) + (None,),
+    "ClassWeights": (X_train, y_train, 'balanced'),
 }
 
 models = {}
 assets = {}
-for name, (X_tr, y_tr) in strategies.items():
+for name, (X_tr, y_tr, class_weight) in strategies.items():
     print(f"\n==== Running strategy: {name} ====")
-    model, asset = train_xgb_pipeline(X_tr, y_tr, X_test, y_test, X.columns.tolist(), strategy_name=name)
+    model, asset = train_xgb_pipeline(X_tr, y_tr, X_test, y_test, X.columns.tolist(), strategy_name=name, class_weight=class_weight)
     models[name] = model
     assets[name] = asset
 

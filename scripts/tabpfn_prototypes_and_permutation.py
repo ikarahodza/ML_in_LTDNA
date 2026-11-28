@@ -45,20 +45,21 @@ warnings.filterwarnings('ignore')
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
-DATASET_TYPE = sys.argv[1] if len(sys.argv) > 1 else 'mix'
+_args = [a for a in sys.argv[1:] if not a.startswith('-')]
+DATASET_TYPE = _args[0] if _args else 'mix'
 DATASET_TYPE = DATASET_TYPE.lower()
 assert DATASET_TYPE in ('mix', 'single'), "Use 'mix' or 'single'"
 
-if DATASET_TYPE == 'mix':
-    DATA_FILE  = 'Input_Data-Mix-train.csv'
-    MODELS_DIR = Path('Mix_Results_PoI/models')
-    SHAP_CSV   = Path('Mix_Results_PoI/shap_explainability/shap_aggregated_feature_importance.csv')
-    OUT_DIR    = Path('Mix_Results_PoI/tabpfn_prototypes_and_permutation')
-else:
-    DATA_FILE  = 'Input_Data-Single-train.csv'
-    MODELS_DIR = Path('Single_Results_PoI/models')
-    SHAP_CSV   = Path('Single_Results_PoI/shap_explainability/shap_aggregated_feature_importance.csv')
-    OUT_DIR    = Path('Single_Results_PoI/tabpfn_prototypes_and_permutation')
+SEED = 42
+if '--seed' in sys.argv:
+    SEED = int(sys.argv[sys.argv.index('--seed') + 1])
+
+RESULTS_FOLDER = f"{DATASET_TYPE.capitalize()}_Results_PoI"
+SEED_SUBDIR = '' if SEED == 42 else f'seed_{SEED}_v35/'
+DATA_FILE  = f'Input_Data-{DATASET_TYPE.capitalize()}-train.csv'
+MODELS_DIR = Path(f'{RESULTS_FOLDER}/{SEED_SUBDIR}models')
+SHAP_CSV   = Path(f'{RESULTS_FOLDER}/{SEED_SUBDIR}shap_explainability/shap_aggregated_feature_importance.csv')
+OUT_DIR    = Path(f'{RESULTS_FOLDER}/{SEED_SUBDIR}tabpfn_prototypes_and_permutation')
 
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -81,7 +82,7 @@ def load_data():
     X  = df.drop(columns=[c for c in ['sample', 'Classification'] if c in df.columns])
     y  = df['Classification']
     X_train, X_test, y_train, y_test = train_test_split(
-        X, y, test_size=0.2, stratify=y, random_state=42
+        X, y, test_size=0.2, stratify=y, random_state=SEED
     )
     print(f"  train={len(X_train)}  test={len(X_test)}  features={X.shape[1]}")
     return X_train, X_test, y_train, y_test
@@ -309,14 +310,26 @@ def run_prototype_analysis(X_train, X_test, y_train, y_test, model_stems, X_test
 # ---------------------------------------------------------------------------
 
 def load_top_shap_features(n=PERM_TOP_N):
-    """Read aggregated SHAP CSV and return the top-N feature names."""
-    if not SHAP_CSV.exists():
-        print(f"  ⚠ SHAP aggregated CSV not found at {SHAP_CSV}")
-        print("    Run shap_comprehensive_analysis.py first.")
+    """Read aggregated (cross-model) SHAP CSV and return the top-N feature names.
+
+    Falls back to the TabPFN-only SHAP importance CSV (compute_tabpfn_shap.py's
+    output) when the cross-model aggregate doesn't exist for this seed — that
+    aggregate is only ever computed once, for seed 42.
+    """
+    fallback = Path(f'{RESULTS_FOLDER}/{SEED_SUBDIR}shap_explainability/'
+                     f'model_tabpfn_original_v35/shap_importance_model_tabpfn_original_v35.csv')
+    if SHAP_CSV.exists():
+        agg = pd.read_csv(SHAP_CSV, index_col=0)
+        sort_col = 'mean'
+    elif fallback.exists():
+        print(f"  (no cross-model aggregate for seed {SEED}; using TabPFN-only SHAP from {fallback})")
+        agg = pd.read_csv(fallback, index_col='feature')
+        sort_col = 'mean_abs_shap'
+    else:
+        print(f"  ⚠ No SHAP CSV found at {SHAP_CSV} or {fallback}")
+        print("    Run compute_tabpfn_shap.py (and shap_comprehensive_analysis.py for seed 42) first.")
         return None
-    agg = pd.read_csv(SHAP_CSV, index_col=0)
-    # columns: mean, std, min, max, count — sorted descending by mean already
-    top_features = agg.sort_values('mean', ascending=False).head(n).index.tolist()
+    top_features = agg.sort_values(sort_col, ascending=False).head(n).index.tolist()
     print(f"  Top {n} features from SHAP aggregation:")
     for i, f in enumerate(top_features, 1):
         print(f"    {i:2d}. {f}")

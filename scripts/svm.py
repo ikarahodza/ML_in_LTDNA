@@ -10,6 +10,7 @@ from sklearn.metrics import (
     precision_recall_fscore_support
 )
 from imblearn.over_sampling import SMOTE, RandomOverSampler
+from imblearn.under_sampling import RandomUnderSampler
 import joblib
 import os
 import argparse
@@ -35,7 +36,7 @@ RANDOM_SEED = args.seed
 
 
 # Set paths based on dataset type and seed
-RESULTS_FOLDER = f"{dataset_type.capitalize()}_Results"
+RESULTS_FOLDER = f"{dataset_type.capitalize()}_Results_PoI"
 if RANDOM_SEED != 42:
     # Store in seed-specific subfolder
     SEED_FOLDER = f"seed_{RANDOM_SEED}"
@@ -75,17 +76,17 @@ X_train, X_test, y_train, y_test, train_idx, test_idx = train_test_split(
     random_state=RANDOM_SEED
 )
 
-def train_svm_pipeline(X_train, y_train, X_test, y_test, feature_names, strategy_name="Original"):
+def train_svm_pipeline(X_train, y_train, X_test, y_test, feature_names, strategy_name="Original", class_weight=None):
     # Scale features for SVM (distance-based algorithm)
     scaler = StandardScaler()
     X_train_scaled = scaler.fit_transform(X_train)
     X_test_scaled = scaler.transform(X_test)
-    
+
     model = SVC(
         C=1.0,
         kernel='rbf',
         gamma='scale',
-        class_weight='balanced',  # Optimize class weights
+        class_weight=class_weight,
         probability=True,  # Enable probability estimates
         random_state=RANDOM_SEED
     )
@@ -156,21 +157,25 @@ def train_svm_pipeline(X_train, y_train, X_test, y_test, feature_names, strategy
         'model': model_path
     }
 
-    return model, assets
+    return model, assets, X_test_scaled
 
 strategies = {
-    "Original": (X_train, y_train),
-    "SMOTE": SMOTE(random_state=RANDOM_SEED).fit_resample(X_train, y_train),
-    "RandomOverSampler": RandomOverSampler(random_state=RANDOM_SEED).fit_resample(X_train, y_train)
+    "Original": (X_train, y_train, None),
+    "SMOTE": SMOTE(random_state=RANDOM_SEED).fit_resample(X_train, y_train) + (None,),
+    "RandomOverSampler": RandomOverSampler(random_state=RANDOM_SEED).fit_resample(X_train, y_train) + (None,),
+    "RandomUnderSampler": RandomUnderSampler(random_state=RANDOM_SEED).fit_resample(X_train, y_train) + (None,),
+    "ClassWeights": (X_train, y_train, 'balanced'),
 }
 
 models = {}
 assets = {}
-for name, (X_tr, y_tr) in strategies.items():
+X_test_scaled_by_strategy = {}
+for name, (X_tr, y_tr, class_weight) in strategies.items():
     print(f"\n==== Running strategy: {name} ====")
-    model, asset = train_svm_pipeline(X_tr, y_tr, X_test, y_test, X.columns.tolist(), strategy_name=name)
+    model, asset, X_test_scaled = train_svm_pipeline(X_tr, y_tr, X_test, y_test, X.columns.tolist(), strategy_name=name, class_weight=class_weight)
     models[name] = model
     assets[name] = asset
+    X_test_scaled_by_strategy[name] = X_test_scaled
 
 def generate_html_report(results, class_names, output_path=None, assets=None):
     if output_path is None:
@@ -179,10 +184,11 @@ def generate_html_report(results, class_names, output_path=None, assets=None):
 
 results = {}
 for name, model in models.items():
-    y_pred = model.predict(X_test)
+    X_test_eval = X_test_scaled_by_strategy[name]
+    y_pred = model.predict(X_test_eval)
     y_pred_proba = None
     try:
-        y_pred_proba = model.predict_proba(X_test)
+        y_pred_proba = model.predict_proba(X_test_eval)
     except Exception:
         y_pred_proba = None
     

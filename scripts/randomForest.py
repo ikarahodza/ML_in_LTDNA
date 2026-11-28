@@ -38,7 +38,7 @@ RANDOM_SEED = args.seed
 
 
 # Set paths based on dataset type
-RESULTS_FOLDER = f"{dataset_type.capitalize()}_Results"
+RESULTS_FOLDER = f"{dataset_type.capitalize()}_Results_PoI"
 CSV_FILE_PATH = os.path.join(PROJECT_ROOT, f'Input_Data-{dataset_type.capitalize()}-train.csv')
 TARGET_COLUMN = "Classification"  
 OUTPUT_MODEL_PATH = "trained_rf_model.pkl"  
@@ -139,8 +139,11 @@ def calculate_class_weights(y):
 
 def apply_smote(X_train, y_train, strategy='auto', k_neighbors=5, smote_variant='standard'):
     from imblearn.over_sampling import SMOTE, RandomOverSampler
+    from imblearn.under_sampling import RandomUnderSampler
     if smote_variant == 'randomoversampler':
         resampler = RandomOverSampler(random_state=RANDOM_STATE)
+    elif smote_variant == 'randomundersampler':
+        resampler = RandomUnderSampler(random_state=RANDOM_STATE)
     else:
         resampler = SMOTE(sampling_strategy=strategy, k_neighbors=k_neighbors, random_state=RANDOM_STATE)
     X_resampled, y_resampled = resampler.fit_resample(X_train, y_train)
@@ -261,20 +264,22 @@ if __name__ == "__main__":
     print(f"Test set size: {len(X_test)}")
 
     strategies_to_test = [
-        ('Original', 'none', None),
-        ('SMOTE', 'smote', 'standard'),
-        ('RandomOverSampler', 'randomoversampler', 'randomoversampler'),
+        ('Original', 'none', None, None),
+        ('SMOTE', 'smote', 'standard', None),
+        ('RandomOverSampler', 'randomoversampler', 'randomoversampler', None),
+        ('RandomUnderSampler', 'randomundersampler', 'randomundersampler', None),
+        ('ClassWeights', 'none', None, 'balanced'),
     ]
-    
+
     results = {}
     models = {}
 
-    for strategy_name, strategy_type, smote_variant in strategies_to_test:
+    for strategy_name, strategy_type, smote_variant, class_weight_param in strategies_to_test:
         print(f"\n==== Running strategy: {strategy_name} ====")
         X_train_processed = X_train.copy()
         y_train_processed = y_train.copy()
 
-        if strategy_type in ['smote', 'randomoversampler']:
+        if strategy_type in ['smote', 'randomoversampler', 'randomundersampler']:
             try:
                 X_train_processed, y_train_processed = apply_smote(
                     X_train_processed,
@@ -288,7 +293,7 @@ if __name__ == "__main__":
                 X_train_processed = X_train.copy()
                 y_train_processed = y_train.copy()
 
-        model = train_random_forest(X_train_processed, y_train_processed)
+        model = train_random_forest(X_train_processed, y_train_processed, class_weight_param=class_weight_param)
         y_pred = model.predict(X_test)
         y_pred_proba = model.predict_proba(X_test)
 
