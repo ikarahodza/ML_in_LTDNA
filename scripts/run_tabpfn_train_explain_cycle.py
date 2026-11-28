@@ -1,17 +1,6 @@
 """
 Train TabPFN, explain it, then delete its .pkl models — one seed at a time.
 
-Why this exists: training all 10 seeds x 2 datasets up front and keeping every
-resulting .pkl (5 strategies each) requires ~83GB, which doesn't fit on a
-100GB disk alongside the OS, Python environment, and swapfile — this is what
-caused the "OSError: [Errno 28] No space left on device" failures during
-joblib.dump(). None of the TabPFN explainability scripts
-(tabpfn_prototypes_and_permutation.py, tabpfn_explainability.py,
-compute_tabpfn_shap.py) need more than one seed's models on disk at a time, so
-this script trains a seed, explains it immediately, deletes its .pkl files,
-and only then moves to the next seed — peak disk usage stays at ~5 models
-instead of ~100.
-
 Usage:
     python scripts/run_tabpfn_train_explain_cycle.py
     python scripts/run_tabpfn_train_explain_cycle.py --datasets mix
