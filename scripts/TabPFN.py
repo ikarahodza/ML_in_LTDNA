@@ -106,7 +106,6 @@ def train_tabpfn_pipeline(X_train, y_train, X_test, y_test, strategy_name="Origi
     clf = TabPFNClassifier(model_path=TABPFN_MODEL,
                             balance_probabilities=(class_weight == 'balanced'),
                             random_state=RANDOM_SEED,
-                            fit_mode="low_memory",
                             memory_saving_mode=True)
     clf.fit(X_train, y_train)
     
