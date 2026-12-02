@@ -1,0 +1,38 @@
+TABPFN MULTI-SEED TRAINING LOG
+================================================================================
+
+Started: 2026-11-27 13:49:15
+Seeds: 42, 123, 456, 789, 1011, 1213, 1415, 1617, 1819, 2021
+Datasets: mix, single
+
+✓ Seed=  42 | mix    | TabPFN.py | SUCCESS | 7369.06s
+✓ Seed=  42 | single | TabPFN.py | SUCCESS | 1469.75s
+✓ Seed= 123 | mix    | TabPFN.py | SUCCESS | 4677.26s
+✓ Seed= 123 | single | TabPFN.py | SUCCESS | 1393.83s
+✓ Seed= 456 | mix    | TabPFN.py | SUCCESS | 5387.25s
+✓ Seed= 456 | single | TabPFN.py | SUCCESS | 1263.93s
+✓ Seed= 789 | mix    | TabPFN.py | SUCCESS | 3872.34s
+✓ Seed= 789 | single | TabPFN.py | SUCCESS | 1020.60s
+✓ Seed=1011 | mix    | TabPFN.py | SUCCESS | 4374.53s
+✓ Seed=1011 | single | TabPFN.py | SUCCESS | 860.27s
+✓ Seed=1213 | mix    | TabPFN.py | SUCCESS | 2621.94s
+✓ Seed=1213 | single | TabPFN.py | SUCCESS | 929.19s
+✓ Seed=1415 | mix    | TabPFN.py | SUCCESS | 2764.89s
+✗ Seed=1415 | single | TabPFN.py | FAILED | 470.51s
+✗ Seed=1617 | mix    | TabPFN.py | FAILED | 192.42s
+✗ Seed=1617 | single | TabPFN.py | FAILED | 98.80s
+✗ Seed=1819 | mix    | TabPFN.py | FAILED | 157.24s
+✗ Seed=1819 | single | TabPFN.py | FAILED | 87.45s
+✗ Seed=2021 | mix    | TabPFN.py | FAILED | 158.25s
+✗ Seed=2021 | single | TabPFN.py | FAILED | 91.53s
+
+================================================================================
+SUMMARY
+================================================================================
+
+Completed: 2026-11-28 00:43:36
+Total runs: 20
+Successful: 13
+Failed: 7
+Success rate: 65.00%
+

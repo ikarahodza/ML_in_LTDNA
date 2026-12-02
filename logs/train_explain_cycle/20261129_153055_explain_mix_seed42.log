@@ -1,0 +1,494 @@
+CMD: /usr/bin/python /root/ML_in_LTDNA/scripts/run_tabpfn_explainability.py mix --seed 42
+EXIT CODE: 0
+DURATION: 19652.3s
+
+--- STDOUT ---
+======================================================================
+  TabPFN PROTOTYPE & PERMUTATION IMPORTANCE — MIX
+======================================================================
+
+Loading MIX data...
+  train=340  test=86  features=306
+  Found 5 TabPFN models: ['model_tabpfn_classweights_v35', 'model_tabpfn_original_v35', 'model_tabpfn_randomoversampler_v35', 'model_tabpfn_randomundersampler_v35', 'model_tabpfn_smote_v35']
+
+Prototypes already done — skipping (delete prototypes_all_samples.csv to re-run)
+  Top 10 features from SHAP aggregation:
+     1. UpStream_97
+     2. DownStream_5
+     3. DownStream_4
+     4. UpStream_98
+     5. UpStream_65
+     6. DownStream_40
+     7. DownStream_42
+     8. UpStream_96
+     9. UpStream_100
+    10. UpStream_60
+
+======================================================================
+PART 2 — PERMUTATION IMPORTANCE
+======================================================================
+  Features to permute: 10
+  Repeats: 1  |  Est. time: ~41 min total
+
+  ── model_tabpfn_classweights_v35 ──
+    Baseline balanced accuracy: 0.9066
+    [1/10] UpStream_97                          drop=-0.0101  (141s)
+    [2/10] DownStream_5                         drop=+0.0010  (172s)
+    [3/10] DownStream_4                         drop=-0.0101  (198s)
+    [4/10] UpStream_98                          drop=-0.0101  (300s)
+    [5/10] UpStream_65                          drop=-0.0156  (235s)
+    [6/10] DownStream_40                        drop=+0.0056  (238s)
+    [7/10] DownStream_42                        drop=+0.0000  (202s)
+    [8/10] UpStream_96                          drop=-0.0101  (180s)
+    [9/10] UpStream_100                         drop=-0.0101  (210s)
+    [10/10] UpStream_60                          drop=+0.0111  (256s)
+  ✓ permutation_importance_classweights.csv
+  ✓ permutation_importance_classweights.png
+
+  ── model_tabpfn_original_v35 ──
+    Baseline balanced accuracy: 0.8980
+    [1/10] UpStream_97                          drop=+0.0167  (191s)
+    [2/10] DownStream_5                         drop=+0.0607  (211s)
+    [3/10] DownStream_4                         drop=+0.0468  (224s)
+    [4/10] UpStream_98                          drop=+0.0111  (187s)
+    [5/10] UpStream_65                          drop=+0.0413  (186s)
+    [6/10] DownStream_40                        drop=+0.0056  (137s)
+    [7/10] DownStream_42                        drop=+0.0000  (135s)
+    [8/10] UpStream_96                          drop=+0.0468  (149s)
+    [9/10] UpStream_100                         drop=+0.0524  (179s)
+    [10/10] UpStream_60                          drop=+0.0056  (145s)
+  ✓ permutation_importance_original.csv
+  ✓ permutation_importance_original.png
+
+  ── model_tabpfn_randomoversampler_v35 ──
+    Baseline balanced accuracy: 0.8869
+    [1/10] UpStream_97                          drop=+0.0056  (622s)
+    [2/10] DownStream_5                         drop=-0.0056  (619s)
+    [3/10] DownStream_4                         drop=+0.0000  (441s)
+    [4/10] UpStream_98                          drop=-0.0139  (536s)
+    [5/10] UpStream_65                          drop=+0.0017  (420s)
+    [6/10] DownStream_40                        drop=+0.0000  (472s)
+    [7/10] DownStream_42                        drop=-0.0139  (423s)
+    [8/10] UpStream_96                          drop=+0.0101  (510s)
+    [9/10] UpStream_100                         drop=+0.0194  (479s)
+    [10/10] UpStream_60                          drop=-0.0139  (450s)
+  ✓ permutation_importance_randomoversampler.csv
+  ✓ permutation_importance_randomoversampler.png
+
+  ── model_tabpfn_randomundersampler_v35 ──
+    Baseline balanced accuracy: 0.8743
+    [1/10] UpStream_97                          drop=-0.0201  (59s)
+    [2/10] DownStream_5                         drop=-0.0045  (59s)
+    [3/10] DownStream_4                         drop=-0.0045  (68s)
+    [4/10] UpStream_98                          drop=-0.0156  (67s)
+    [5/10] UpStream_65                          drop=-0.0156  (57s)
+    [6/10] DownStream_40                        drop=+0.0000  (56s)
+    [7/10] DownStream_42                        drop=+0.0000  (75s)
+    [8/10] UpStream_96                          drop=-0.0045  (65s)
+    [9/10] UpStream_100                         drop=-0.0312  (67s)
+    [10/10] UpStream_60                          drop=+0.0056  (54s)
+  ✓ permutation_importance_randomundersampler.csv
+  ✓ permutation_importance_randomundersampler.png
+
+  ── model_tabpfn_smote_v35 ──
+    Baseline balanced accuracy: 0.7710
+    [1/10] UpStream_97                          drop=+0.0111  (357s)
+    [2/10] DownStream_5                         drop=+0.0083  (412s)
+    [3/10] DownStream_4                         drop=-0.0274  (279s)
+    [4/10] UpStream_98                          drop=+0.0000  (349s)
+    [5/10] UpStream_65                          drop=-0.0579  (489s)
+    [6/10] DownStream_40                        drop=+0.0628  (715s)
+    [7/10] DownStream_42                        drop=-0.0222  (868s)
+    [8/10] UpStream_96                          drop=+0.0242  (655s)
+    [9/10] UpStream_100                         drop=-0.0024  (456s)
+    [10/10] UpStream_60                          drop=+0.0135  (494s)
+  ✓ permutation_importance_smote.csv
+  ✓ permutation_importance_smote.png
+
+  ✓ permutation_importance_aggregated.png
+  ✓ permutation_importance_aggregated.csv
+
+======================================================================
+  DONE — results in Mix_Results_PoI/tabpfn_prototypes_and_permutation
+======================================================================
+================================================================================
+TABPFN EXPLAINABILITY ANALYSIS - PDP & ICE - MIX DATASET
+================================================================================
+
+Methods: PDP (Partial Dependence), ICE (Individual Conditional Expectation)
+Note: No internet connection required
+
+
+[1/6] Loading MIX dataset...
+   Training samples: 340
+   Test samples: 86
+   Features: 306
+
+[2/6] Finding TabPFN model...
+   ✓ Found: model_tabpfn_original_v35.pkl
+
+[3/4] Creating Partial Dependence Plots...
+   Using batch prediction for speed (30 samples, 15 grid points)
+   Creating PDP for features: C1_UpStream_8, C1_UpStream_9, C1_UpStream_10, C1_UpStream_7, UpStream_51, UpStream_50
+   Progress: 1/6 2/6 3/6 4/6 5/6 6/6 
+   ✓ All PDPs completed
+   ✓ Saved: partial_dependence_plots.png
+
+[4/4] Creating ICE plots...
+   Using batch prediction for speed (10 samples, 12 grid points)
+   Creating ICE for features: C1_UpStream_8, C1_UpStream_9, C1_UpStream_10, C1_UpStream_7, UpStream_51, UpStream_50
+   Progress: 1/6 2/6 3/6 4/6 5/6 6/6 
+   ✓ All ICE plots completed
+   ✓ Saved: ice_plots.png
+
+[5/5] Creating summary report...
+   ✓ Saved: explainability_summary.txt
+
+================================================================================
+✓ TABPFN PDP & ICE ANALYSIS COMPLETE!
+================================================================================
+
+Results saved to: Mix_Results_PoI/tabpfn_explainability
+
+Generated files:
+  * partial_dependence_plots.png
+  * ice_plots.png
+  * pdp_ice_summary.txt
+
+For LIME explanations, run: python scripts\tabpfn_lime_explanations.py mix
+(Note: LIME requires internet connection)
+================================================================================
+  COMPREHENSIVE SHAP ANALYSIS — MIX
+================================================================================
+
+[1/5] Loading MIX dataset...
+   Training samples: 340
+   Test samples:     86
+   Features:         306
+
+[2/5] Discovering models...
+   Including 43 models:
+     + extratrees_model_extratrees_classweights
+     + extratrees_model_extratrees_original
+     + extratrees_model_extratrees_randomoversampler
+     + extratrees_model_extratrees_randomundersampler
+     + extratrees_model_extratrees_smote
+     + lgbm_model_lgbm_classweights
+     + lgbm_model_lgbm_original
+     + lgbm_model_lgbm_randomoversampler
+     + lgbm_model_lgbm_randomundersampler
+     + lgbm_model_lgbm_smote
+     + model_gnb_original
+     + model_gnb_randomoversampler
+     + model_gnb_randomundersampler
+     + model_gnb_smote
+     + model_logistic_regression_classweights
+     + model_logistic_regression_original
+     + model_logistic_regression_randomoversampler
+     + model_logistic_regression_randomundersampler
+     + model_logistic_regression_smote
+     + model_mlp_original
+     + model_mlp_randomoversampler
+     + model_mlp_randomundersampler
+     + model_mlp_smote
+     + model_randomforest_classweights
+     + model_randomforest_original
+     + model_randomforest_randomoversampler
+     + model_randomforest_randomundersampler
+     + model_randomforest_smote
+     + model_svm_classweights
+     + model_svm_original
+     + model_svm_randomoversampler
+     + model_svm_randomundersampler
+     + model_svm_smote
+     + model_tabpfn_classweights_v35
+     + model_tabpfn_original_v35
+     + model_tabpfn_randomoversampler_v35
+     + model_tabpfn_randomundersampler_v35
+     + model_tabpfn_smote_v35
+     + model_xgboost_classweights
+     + model_xgboost_original
+     + model_xgboost_randomoversampler
+     + model_xgboost_randomundersampler
+     + model_xgboost_smote
+
+================================================================================
+  extratrees_model_extratrees_classweights
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  extratrees_model_extratrees_original
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  extratrees_model_extratrees_randomoversampler
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  extratrees_model_extratrees_randomundersampler
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  extratrees_model_extratrees_smote
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  lgbm_model_lgbm_classweights
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  lgbm_model_lgbm_original
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  lgbm_model_lgbm_randomoversampler
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  lgbm_model_lgbm_randomundersampler
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  lgbm_model_lgbm_smote
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  model_gnb_original
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  model_gnb_randomoversampler
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  model_gnb_randomundersampler
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  model_gnb_smote
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  model_logistic_regression_classweights
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  model_logistic_regression_original
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  model_logistic_regression_randomoversampler
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  model_logistic_regression_randomundersampler
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  model_logistic_regression_smote
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  model_mlp_original
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  model_mlp_randomoversampler
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  model_mlp_randomundersampler
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  model_mlp_smote
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  model_randomforest_classweights
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  model_randomforest_original
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  model_randomforest_randomoversampler
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  model_randomforest_randomundersampler
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  model_randomforest_smote
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  model_svm_classweights
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  model_svm_original
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  model_svm_randomoversampler
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  model_svm_randomundersampler
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  model_svm_smote
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  model_tabpfn_classweights_v35
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  model_tabpfn_original_v35
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  model_tabpfn_randomoversampler_v35
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  model_tabpfn_randomundersampler_v35
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  model_tabpfn_smote_v35
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  model_xgboost_classweights
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  model_xgboost_original
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  model_xgboost_randomoversampler
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  model_xgboost_randomundersampler
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  model_xgboost_smote
+================================================================================
+   ✓ Already completed — skipping (delete folder to re-run)
+
+================================================================================
+  Aggregated analysis
+================================================================================
+   ✓ shap_aggregated_feature_importance.csv
+   ✓ shap_aggregated_top_features.png
+
+   Top 20 features (aggregated over 43 models):
+    1. UpStream_97                               0.072553 ± 0.098830
+    2. DownStream_5                              0.066416 ± 0.099004
+    3. DownStream_4                              0.062465 ± 0.091681
+    4. UpStream_98                               0.061546 ± 0.097130
+    5. UpStream_65                               0.060997 ± 0.095915
+    6. DownStream_40                             0.060080 ± 0.101453
+    7. DownStream_42                             0.048317 ± 0.074995
+    8. UpStream_96                               0.046353 ± 0.073816
+    9. UpStream_100                              0.042627 ± 0.076260
+   10. UpStream_60                               0.042030 ± 0.070343
+   11. DownStream_39                             0.041618 ± 0.072472
+   12. PoI                                       0.039318 ± 0.073139
+   13. DownStream_2                              0.039182 ± 0.075571
+   14. C4_UpStream_1                             0.038522 ± 0.058390
+   15. DownStream_41                             0.037684 ± 0.067833
+   16. UpStream_99                               0.037292 ± 0.073790
+   17. UpStream_95                               0.036812 ± 0.054940
+   18. DownStream_44                             0.036612 ± 0.059143
+   19. DownStream_3                              0.035455 ± 0.072001
+   20. DownStream_1                              0.031685 ± 0.073078
+
+================================================================================
+  DONE — processed 43/43 models
+  Results: Mix_Results_PoI/shap_explainability
+================================================================================
+Loaded LightGBM (SMOTE): 306 features
+Loaded Extra Trees (SMOTE): 306 features
+Loaded XGBoost (Original): 306 features
+Loaded TabPFN (Original): 305 features
+Computing RF SHAP from saved model...
+RF SHAP computed: 306 features
+
+Saved: /root/ML_in_LTDNA/Mix_Results_PoI/figures/shap_consensus_heatmap.png
+
+TabPFN Explainability Runner — dataset: MIX  seed: 42
+============================================================
+
+============================================================
+  1/4  Prototypes & permutation importance
+============================================================
+
+============================================================
+  2/4  PDP / ICE plots (TabPFN explainability)
+============================================================
+
+============================================================
+  3/4  SHAP for all models (incl. TabPFN-3.5)
+============================================================
+
+============================================================
+  4/4  Cross-model SHAP consensus heatmap
+============================================================
+
+============================================================
+All steps complete.
+All steps succeeded.
+
+--- STDERR ---

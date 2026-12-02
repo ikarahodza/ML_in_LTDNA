@@ -1,0 +1,10 @@
+TABPFN MULTI-SEED TRAINING LOG
+================================================================================
+
+Started: 2026-11-19 21:40:07
+Seeds: 42, 123, 456, 789, 1011, 1213, 1415, 1617, 1819, 2021
+Datasets: mix, single
+
+✗ Seed=  42 | mix    | TabPFN.py | FAILED | 76.89s
+✗ Seed=  42 | single | TabPFN.py | FAILED | 156.15s
+✗ Seed= 123 | mix    | TabPFN.py | FAILED | 51.89s

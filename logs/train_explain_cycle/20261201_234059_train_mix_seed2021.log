@@ -1,0 +1,240 @@
+CMD: /usr/bin/python /root/ML_in_LTDNA/scripts/TabPFN.py mix --seed 2021
+EXIT CODE: 0
+DURATION: 3883.7s
+
+--- STDOUT ---
+============================================================
+Running with MIX dataset
+Random Seed: 2021
+Results folder: Mix_Results_PoI
+Data file: Input_Data-Mix-train.csv
+============================================================
+
+
+Class distribution in training set:
+Counter({0: 178, 1: 71, 3: 65, 2: 26})
+
+Feature scaling applied with StandardScaler
+
+Majority class: Allele with 178 samples
+
+Strategy sample counts:
+Original: Counter({0: 178, 1: 71, 3: 65, 2: 26})
+SMOTE: Counter({0: 178, 1: 178, 3: 178, 2: 178})
+RandomOverSampler: Counter({0: 178, 1: 178, 3: 178, 2: 178})
+RandomUnderSampler: Counter({0: 26, 1: 26, 2: 26, 3: 26})
+ClassWeights: Counter({0: 178, 1: 71, 3: 65, 2: 26})
+
+==== Running strategy: Original ====
+
+Original Metrics:
+Accuracy: 0.9070
+Balanced Accuracy: 0.8685
+Precision (macro): 0.8593
+Recall (macro): 0.8685
+F1 Score (macro): 0.8629
+Log Loss: 0.2562
+mse: 0.2907
+Mean Squared Error: 0.2907
+Focal Loss: 0.1003
+Weighted Log Loss: 0.3637
+
+Classification Report:
+                 precision    recall  f1-score   support
+
+         Allele       0.93      0.93      0.93        45
+   Back_Stutter       0.94      0.89      0.91        18
+Forward_Stutter       0.62      0.71      0.67         7
+        Pull_Up       0.94      0.94      0.94        16
+
+       accuracy                           0.91        86
+      macro avg       0.86      0.87      0.86        86
+   weighted avg       0.91      0.91      0.91        86
+
+
+Per-Class Accuracy:
+Allele: 0.9333
+Back_Stutter: 0.8889
+Forward_Stutter: 0.7143
+Pull_Up: 0.9375
+Saved confusion matrix: /root/ML_in_LTDNA/Mix_Results_PoI/seed_2021_v35/figures/confusion_matrix_tabpfn_original_v35.png
+Saved predictions: /root/ML_in_LTDNA/Mix_Results_PoI/seed_2021_v35/data/predictions_tabpfn_original_v35.csv
+Saved error analysis: /root/ML_in_LTDNA/Mix_Results_PoI/seed_2021_v35/data/error_analysis_tabpfn_original_v35.csv (8 misclassifications)
+Saved ROC curves: /root/ML_in_LTDNA/Mix_Results_PoI/seed_2021_v35/figures/roc_curves_tabpfn_original_v35.png
+Saved precision-recall curves: /root/ML_in_LTDNA/Mix_Results_PoI/seed_2021_v35/figures/pr_curves_tabpfn_original_v35.png
+TabPFN model saved to: /root/ML_in_LTDNA/Mix_Results_PoI/seed_2021_v35/models/model_tabpfn_original_v35.pkl
+
+==== Running strategy: SMOTE ====
+
+SMOTE Metrics:
+Accuracy: 0.8721
+Balanced Accuracy: 0.7211
+Precision (macro): 0.8159
+Recall (macro): 0.7211
+F1 Score (macro): 0.7411
+Log Loss: 0.4467
+mse: 0.5233
+Mean Squared Error: 0.5233
+Focal Loss: 0.2946
+Weighted Log Loss: 0.9669
+
+Classification Report:
+                 precision    recall  f1-score   support
+
+         Allele       0.83      0.98      0.90        45
+   Back_Stutter       1.00      0.89      0.94        18
+Forward_Stutter       0.50      0.14      0.22         7
+        Pull_Up       0.93      0.88      0.90        16
+
+       accuracy                           0.87        86
+      macro avg       0.82      0.72      0.74        86
+   weighted avg       0.86      0.87      0.85        86
+
+
+Per-Class Accuracy:
+Allele: 0.9778
+Back_Stutter: 0.8889
+Forward_Stutter: 0.1429
+Pull_Up: 0.8750
+Saved confusion matrix: /root/ML_in_LTDNA/Mix_Results_PoI/seed_2021_v35/figures/confusion_matrix_tabpfn_smote_v35.png
+Saved predictions: /root/ML_in_LTDNA/Mix_Results_PoI/seed_2021_v35/data/predictions_tabpfn_smote_v35.csv
+Saved error analysis: /root/ML_in_LTDNA/Mix_Results_PoI/seed_2021_v35/data/error_analysis_tabpfn_smote_v35.csv (11 misclassifications)
+Saved ROC curves: /root/ML_in_LTDNA/Mix_Results_PoI/seed_2021_v35/figures/roc_curves_tabpfn_smote_v35.png
+Saved precision-recall curves: /root/ML_in_LTDNA/Mix_Results_PoI/seed_2021_v35/figures/pr_curves_tabpfn_smote_v35.png
+TabPFN model saved to: /root/ML_in_LTDNA/Mix_Results_PoI/seed_2021_v35/models/model_tabpfn_smote_v35.pkl
+
+==== Running strategy: RandomOverSampler ====
+
+RandomOverSampler Metrics:
+Accuracy: 0.9302
+Balanced Accuracy: 0.8779
+Precision (macro): 0.8903
+Recall (macro): 0.8779
+F1 Score (macro): 0.8820
+Log Loss: 0.2612
+mse: 0.1744
+Mean Squared Error: 0.1744
+Focal Loss: 0.0993
+Weighted Log Loss: 0.3615
+
+Classification Report:
+                 precision    recall  f1-score   support
+
+         Allele       0.94      0.98      0.96        45
+   Back_Stutter       1.00      0.94      0.97        18
+Forward_Stutter       0.62      0.71      0.67         7
+        Pull_Up       1.00      0.88      0.93        16
+
+       accuracy                           0.93        86
+      macro avg       0.89      0.88      0.88        86
+   weighted avg       0.94      0.93      0.93        86
+
+
+Per-Class Accuracy:
+Allele: 0.9778
+Back_Stutter: 0.9444
+Forward_Stutter: 0.7143
+Pull_Up: 0.8750
+Saved confusion matrix: /root/ML_in_LTDNA/Mix_Results_PoI/seed_2021_v35/figures/confusion_matrix_tabpfn_randomoversampler_v35.png
+Saved predictions: /root/ML_in_LTDNA/Mix_Results_PoI/seed_2021_v35/data/predictions_tabpfn_randomoversampler_v35.csv
+Saved error analysis: /root/ML_in_LTDNA/Mix_Results_PoI/seed_2021_v35/data/error_analysis_tabpfn_randomoversampler_v35.csv (6 misclassifications)
+Saved ROC curves: /root/ML_in_LTDNA/Mix_Results_PoI/seed_2021_v35/figures/roc_curves_tabpfn_randomoversampler_v35.png
+Saved precision-recall curves: /root/ML_in_LTDNA/Mix_Results_PoI/seed_2021_v35/figures/pr_curves_tabpfn_randomoversampler_v35.png
+TabPFN model saved to: /root/ML_in_LTDNA/Mix_Results_PoI/seed_2021_v35/models/model_tabpfn_randomoversampler_v35.pkl
+
+==== Running strategy: RandomUnderSampler ====
+
+RandomUnderSampler Metrics:
+Accuracy: 0.8605
+Balanced Accuracy: 0.8965
+Precision (macro): 0.8008
+Recall (macro): 0.8965
+F1 Score (macro): 0.8319
+Log Loss: 0.4725
+mse: 0.5465
+Mean Squared Error: 0.5465
+Focal Loss: 0.2388
+Weighted Log Loss: 0.4292
+
+Classification Report:
+                 precision    recall  f1-score   support
+
+         Allele       1.00      0.82      0.90        45
+   Back_Stutter       0.84      0.89      0.86        18
+Forward_Stutter       0.58      1.00      0.74         7
+        Pull_Up       0.78      0.88      0.82        16
+
+       accuracy                           0.86        86
+      macro avg       0.80      0.90      0.83        86
+   weighted avg       0.89      0.86      0.87        86
+
+
+Per-Class Accuracy:
+Allele: 0.8222
+Back_Stutter: 0.8889
+Forward_Stutter: 1.0000
+Pull_Up: 0.8750
+Saved confusion matrix: /root/ML_in_LTDNA/Mix_Results_PoI/seed_2021_v35/figures/confusion_matrix_tabpfn_randomundersampler_v35.png
+Saved predictions: /root/ML_in_LTDNA/Mix_Results_PoI/seed_2021_v35/data/predictions_tabpfn_randomundersampler_v35.csv
+Saved error analysis: /root/ML_in_LTDNA/Mix_Results_PoI/seed_2021_v35/data/error_analysis_tabpfn_randomundersampler_v35.csv (12 misclassifications)
+Saved ROC curves: /root/ML_in_LTDNA/Mix_Results_PoI/seed_2021_v35/figures/roc_curves_tabpfn_randomundersampler_v35.png
+Saved precision-recall curves: /root/ML_in_LTDNA/Mix_Results_PoI/seed_2021_v35/figures/pr_curves_tabpfn_randomundersampler_v35.png
+TabPFN model saved to: /root/ML_in_LTDNA/Mix_Results_PoI/seed_2021_v35/models/model_tabpfn_randomundersampler_v35.pkl
+
+==== Running strategy: ClassWeights ====
+
+ClassWeights Metrics:
+Accuracy: 0.8605
+Balanced Accuracy: 0.8983
+Precision (macro): 0.8039
+Recall (macro): 0.8983
+F1 Score (macro): 0.8272
+Log Loss: 0.3540
+mse: 0.5233
+Mean Squared Error: 0.5233
+Focal Loss: 0.1864
+Weighted Log Loss: 0.3236
+
+Classification Report:
+                 precision    recall  f1-score   support
+
+         Allele       1.00      0.82      0.90        45
+   Back_Stutter       0.88      0.83      0.86        18
+Forward_Stutter       0.50      1.00      0.67         7
+        Pull_Up       0.83      0.94      0.88        16
+
+       accuracy                           0.86        86
+      macro avg       0.80      0.90      0.83        86
+   weighted avg       0.90      0.86      0.87        86
+
+
+Per-Class Accuracy:
+Allele: 0.8222
+Back_Stutter: 0.8333
+Forward_Stutter: 1.0000
+Pull_Up: 0.9375
+Saved confusion matrix: /root/ML_in_LTDNA/Mix_Results_PoI/seed_2021_v35/figures/confusion_matrix_tabpfn_classweights_v35.png
+Saved predictions: /root/ML_in_LTDNA/Mix_Results_PoI/seed_2021_v35/data/predictions_tabpfn_classweights_v35.csv
+Saved error analysis: /root/ML_in_LTDNA/Mix_Results_PoI/seed_2021_v35/data/error_analysis_tabpfn_classweights_v35.csv (12 misclassifications)
+Saved ROC curves: /root/ML_in_LTDNA/Mix_Results_PoI/seed_2021_v35/figures/roc_curves_tabpfn_classweights_v35.png
+Saved precision-recall curves: /root/ML_in_LTDNA/Mix_Results_PoI/seed_2021_v35/figures/pr_curves_tabpfn_classweights_v35.png
+TabPFN model saved to: /root/ML_in_LTDNA/Mix_Results_PoI/seed_2021_v35/models/model_tabpfn_classweights_v35.pkl
+Generated model HTML report: /root/ML_in_LTDNA/Mix_Results_PoI/seed_2021_v35/reports/comparison_report_tabpfn_v35.html
+Appended results for model 'tabpfn' to /root/ML_in_LTDNA/Mix_Results_PoI/seed_2021_v35/reports/combined_results_v35.json
+Generated combined HTML report (fallback): /root/ML_in_LTDNA/Mix_Results_PoI/seed_2021_v35/reports/combined_report_all_models_v35.html
+
+--- STDERR ---
+/usr/local/lib64/python3.12/site-packages/sklearn/base.py:474: FutureWarning: `BaseEstimator._validate_data` is deprecated in 1.6 and will be removed in 1.7. Use `sklearn.utils.validation.validate_data` instead. This function becomes public and is part of the scikit-learn developer API.
+  warnings.warn(
+/usr/local/lib64/python3.12/site-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.
+  warnings.warn(
+/usr/local/lib64/python3.12/site-packages/sklearn/base.py:484: FutureWarning: `BaseEstimator._check_n_features` is deprecated in 1.6 and will be removed in 1.7. Use `sklearn.utils.validation._check_n_features` instead.
+  warnings.warn(
+/usr/local/lib64/python3.12/site-packages/sklearn/base.py:493: FutureWarning: `BaseEstimator._check_feature_names` is deprecated in 1.6 and will be removed in 1.7. Use `sklearn.utils.validation._check_feature_names` instead.
+  warnings.warn(
+/usr/local/lib64/python3.12/site-packages/sklearn/utils/deprecation.py:151: FutureWarning: 'force_all_finite' was renamed to 'ensure_all_finite' in 1.6 and will be removed in 1.8.
+  warnings.warn(
+/usr/local/lib64/python3.12/site-packages/sklearn/base.py:484: FutureWarning: `BaseEstimator._check_n_features` is deprecated in 1.6 and will be removed in 1.7. Use `sklearn.utils.validation._check_n_features` instead.
+  warnings.warn(
+/usr/local/lib64/python3.12/site-packages/sklearn/base.py:493: FutureWarning: `BaseEstimator._check_feature_names` is deprecated in 1.6 and will be removed in 1.7. Use `sklearn.utils.validation._check_feature_names` instead.
+  warnings.warn(

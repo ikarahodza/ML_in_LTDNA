@@ -1,0 +1,169 @@
+nohup: ignoring input
+Train -> Explain -> Delete cycle
+Datasets: ['mix']  Seeds: [42, 123, 456, 789, 1011, 1213, 1415, 1617, 1819, 2021]
+Total runs: 10
+
+============================================================
+  [1/10] dataset=mix  seed=42
+============================================================
+  Free disk: 53.1 GB
+
+------------------------------------------------------------
+  TRAIN  mix seed=42
+------------------------------------------------------------
+  OK  (8500.4s) — log: /root/ML_in_LTDNA/logs/train_explain_cycle/20261129_153055_train_mix_seed42.log
+
+------------------------------------------------------------
+  EXPLAIN  mix seed=42
+------------------------------------------------------------
+  OK  (19652.3s) — log: /root/ML_in_LTDNA/logs/train_explain_cycle/20261129_153055_explain_mix_seed42.log
+  Deleted 5 model file(s) from /root/ML_in_LTDNA/Mix_Results_PoI/models
+
+============================================================
+  [2/10] dataset=mix  seed=123
+============================================================
+  Free disk: 49.3 GB
+
+------------------------------------------------------------
+  TRAIN  mix seed=123
+------------------------------------------------------------
+  OK  (5756.1s) — log: /root/ML_in_LTDNA/logs/train_explain_cycle/20261129_232008_train_mix_seed123.log
+
+------------------------------------------------------------
+  EXPLAIN  mix seed=123
+------------------------------------------------------------
+  OK  (15824.8s) — log: /root/ML_in_LTDNA/logs/train_explain_cycle/20261129_232008_explain_mix_seed123.log
+  Deleted 5 model file(s) from /root/ML_in_LTDNA/Mix_Results_PoI/seed_123_v35/models
+
+============================================================
+  [3/10] dataset=mix  seed=456
+============================================================
+  Free disk: 53.8 GB
+
+------------------------------------------------------------
+  TRAIN  mix seed=456
+------------------------------------------------------------
+  OK  (6138.8s) — log: /root/ML_in_LTDNA/logs/train_explain_cycle/20261130_051949_train_mix_seed456.log
+
+------------------------------------------------------------
+  EXPLAIN  mix seed=456
+------------------------------------------------------------
+  OK  (18458.7s) — log: /root/ML_in_LTDNA/logs/train_explain_cycle/20261130_051949_explain_mix_seed456.log
+  Deleted 5 model file(s) from /root/ML_in_LTDNA/Mix_Results_PoI/seed_456_v35/models
+
+============================================================
+  [4/10] dataset=mix  seed=789
+============================================================
+  Free disk: 53.8 GB
+
+------------------------------------------------------------
+  TRAIN  mix seed=789
+------------------------------------------------------------
+  OK  (7785.7s) — log: /root/ML_in_LTDNA/logs/train_explain_cycle/20261130_120947_train_mix_seed789.log
+
+------------------------------------------------------------
+  EXPLAIN  mix seed=789
+------------------------------------------------------------
+  OK  (19453.1s) — log: /root/ML_in_LTDNA/logs/train_explain_cycle/20261130_120947_explain_mix_seed789.log
+  Deleted 5 model file(s) from /root/ML_in_LTDNA/Mix_Results_PoI/seed_789_v35/models
+
+============================================================
+  [5/10] dataset=mix  seed=1011
+============================================================
+  Free disk: 54.6 GB
+
+------------------------------------------------------------
+  TRAIN  mix seed=1011
+------------------------------------------------------------
+  OK  (3918.8s) — log: /root/ML_in_LTDNA/logs/train_explain_cycle/20261130_194346_train_mix_seed1011.log
+
+------------------------------------------------------------
+  EXPLAIN  mix seed=1011
+------------------------------------------------------------
+  OK  (17281.1s) — log: /root/ML_in_LTDNA/logs/train_explain_cycle/20261130_194346_explain_mix_seed1011.log
+  Deleted 5 model file(s) from /root/ML_in_LTDNA/Mix_Results_PoI/seed_1011_v35/models
+
+============================================================
+  [6/10] dataset=mix  seed=1213
+============================================================
+  Free disk: 53.1 GB
+
+------------------------------------------------------------
+  TRAIN  mix seed=1213
+------------------------------------------------------------
+  OK  (3994.1s) — log: /root/ML_in_LTDNA/logs/train_explain_cycle/20261201_013706_train_mix_seed1213.log
+
+------------------------------------------------------------
+  EXPLAIN  mix seed=1213
+------------------------------------------------------------
+  OK  (14289.2s) — log: /root/ML_in_LTDNA/logs/train_explain_cycle/20261201_013706_explain_mix_seed1213.log
+  Deleted 5 model file(s) from /root/ML_in_LTDNA/Mix_Results_PoI/seed_1213_v35/models
+
+============================================================
+  [7/10] dataset=mix  seed=1415
+============================================================
+  Free disk: 53.1 GB
+
+------------------------------------------------------------
+  TRAIN  mix seed=1415
+------------------------------------------------------------
+  OK  (4027.6s) — log: /root/ML_in_LTDNA/logs/train_explain_cycle/20261201_064149_train_mix_seed1415.log
+
+------------------------------------------------------------
+  EXPLAIN  mix seed=1415
+------------------------------------------------------------
+  OK  (16182.6s) — log: /root/ML_in_LTDNA/logs/train_explain_cycle/20261201_064149_explain_mix_seed1415.log
+  Deleted 5 model file(s) from /root/ML_in_LTDNA/Mix_Results_PoI/seed_1415_v35/models
+
+============================================================
+  [8/10] dataset=mix  seed=1617
+============================================================
+  Free disk: 53.8 GB
+
+------------------------------------------------------------
+  TRAIN  mix seed=1617
+------------------------------------------------------------
+  OK  (5091.2s) — log: /root/ML_in_LTDNA/logs/train_explain_cycle/20261201_121839_train_mix_seed1617.log
+
+------------------------------------------------------------
+  EXPLAIN  mix seed=1617
+------------------------------------------------------------
+  OK  (16169.0s) — log: /root/ML_in_LTDNA/logs/train_explain_cycle/20261201_121839_explain_mix_seed1617.log
+  Deleted 5 model file(s) from /root/ML_in_LTDNA/Mix_Results_PoI/seed_1617_v35/models
+
+============================================================
+  [9/10] dataset=mix  seed=1819
+============================================================
+  Free disk: 53.3 GB
+
+------------------------------------------------------------
+  TRAIN  mix seed=1819
+------------------------------------------------------------
+  OK  (4489.4s) — log: /root/ML_in_LTDNA/logs/train_explain_cycle/20261201_181300_train_mix_seed1819.log
+
+------------------------------------------------------------
+  EXPLAIN  mix seed=1819
+------------------------------------------------------------
+  OK  (15189.8s) — log: /root/ML_in_LTDNA/logs/train_explain_cycle/20261201_181300_explain_mix_seed1819.log
+  Deleted 5 model file(s) from /root/ML_in_LTDNA/Mix_Results_PoI/seed_1819_v35/models
+
+============================================================
+  [10/10] dataset=mix  seed=2021
+============================================================
+  Free disk: 53.8 GB
+
+------------------------------------------------------------
+  TRAIN  mix seed=2021
+------------------------------------------------------------
+  OK  (3883.7s) — log: /root/ML_in_LTDNA/logs/train_explain_cycle/20261201_234059_train_mix_seed2021.log
+
+------------------------------------------------------------
+  EXPLAIN  mix seed=2021
+------------------------------------------------------------
+  OK  (14466.3s) — log: /root/ML_in_LTDNA/logs/train_explain_cycle/20261201_234059_explain_mix_seed2021.log
+  Deleted 5 model file(s) from /root/ML_in_LTDNA/Mix_Results_PoI/seed_2021_v35/models
+
+============================================================
+  DONE — 10 (dataset, seed) runs
+============================================================
+All runs succeeded.

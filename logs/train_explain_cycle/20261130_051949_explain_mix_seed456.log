@@ -1,0 +1,242 @@
+CMD: /usr/bin/python /root/ML_in_LTDNA/scripts/run_tabpfn_explainability.py mix --seed 456
+EXIT CODE: 0
+DURATION: 18458.7s
+
+--- STDOUT ---
+============================================================
+  TabPFN-3.5 SHAP — MIX
+============================================================
+
+[1/4] Loading data...
+  train=340, test=86, features=306
+
+[2/4] Fitting TabPFN-3.5 (Original)...
+  ✓ Fitted  |  balanced accuracy = 0.8044
+
+[3/4] Computing kernel SHAP  (background=3, test=3, nsamples=50)...
+  Expected time: ~1–5 min on CPU
+  ✓ SHAP values computed
+
+[4/4] Saving outputs...
+  ✓ Mix_Results_PoI/seed_456_v35/shap_explainability/model_tabpfn_original_v35/shap_importance_model_tabpfn_original_v35.csv
+  ✓ Mix_Results_PoI/seed_456_v35/shap_explainability/model_tabpfn_original_v35/shap_bar_model_tabpfn_original_v35.png
+
+  Top 10 features:
+    C5_DownStream_5                           1320873726509.107666
+    DownStream_34                             1320873726509.107422
+    DownStream_91                             1320873726509.106201
+    DownStream_25                             1320873726509.105469
+    C3_UpStream_7                             0.036810
+    UpStream_64                               0.030470
+    C4_UpStream_3                             0.024426
+    DownStream_48                             0.021814
+    C3_UpStream_10                            0.020833
+    C4_UpStream_8                             0.020594
+
+============================================================
+  Done. Now run:
+    python scripts/generate_shap_consensus_figure.py
+============================================================
+======================================================================
+  TabPFN PROTOTYPE & PERMUTATION IMPORTANCE — MIX
+======================================================================
+
+Loading MIX data...
+  train=340  test=86  features=306
+  Found 5 TabPFN models: ['model_tabpfn_classweights_v35', 'model_tabpfn_original_v35', 'model_tabpfn_randomoversampler_v35', 'model_tabpfn_randomundersampler_v35', 'model_tabpfn_smote_v35']
+
+======================================================================
+PART 1 — PROTOTYPE EXPLANATIONS
+======================================================================
+
+  Getting model predictions for prototype table...
+  ✓ predictions from model_tabpfn_classweights_v35
+  ✓ predictions from model_tabpfn_original_v35
+  ✓ predictions from model_tabpfn_randomoversampler_v35
+  ✓ predictions from model_tabpfn_randomundersampler_v35
+  ✓ predictions from model_tabpfn_smote_v35
+  ✓ prototypes_all_samples.csv (86 rows)
+
+  Generating prototype plots...
+  ✓ prototype_purity.png
+  ✓ prototype_distances.png
+  ✓ prototype_misclassified.png (6 samples)
+
+  Prototype class purity (rank-1 neighbour):
+    Allele                73.3% of nearest neighbours share true class
+    Back_Stutter          72.2% of nearest neighbours share true class
+    Forward_Stutter       42.9% of nearest neighbours share true class
+    Pull_Up               81.2% of nearest neighbours share true class
+  (no cross-model aggregate for seed 456; using TabPFN-only SHAP from Mix_Results_PoI/seed_456_v35/shap_explainability/model_tabpfn_original_v35/shap_importance_model_tabpfn_original_v35.csv)
+  Top 10 features from SHAP aggregation:
+     1. C5_DownStream_5
+     2. DownStream_34
+     3. DownStream_91
+     4. DownStream_25
+     5. C3_UpStream_7
+     6. UpStream_64
+     7. C4_UpStream_3
+     8. DownStream_48
+     9. C3_UpStream_10
+    10. C4_UpStream_8
+
+======================================================================
+PART 2 — PERMUTATION IMPORTANCE
+======================================================================
+  Features to permute: 10
+  Repeats: 1  |  Est. time: ~41 min total
+
+  ── model_tabpfn_classweights_v35 ──
+    Baseline balanced accuracy: 0.8234
+    [1/10] C5_DownStream_5                      drop=+0.0056  (133s)
+    [2/10] DownStream_34                        drop=+0.0111  (138s)
+    [3/10] DownStream_91                        drop=+0.0000  (138s)
+    [4/10] DownStream_25                        drop=+0.0056  (133s)
+    [5/10] C3_UpStream_7                        drop=+0.0000  (133s)
+    [6/10] UpStream_64                          drop=+0.0357  (167s)
+    [7/10] C4_UpStream_3                        drop=+0.0000  (150s)
+    [8/10] DownStream_48                        drop=+0.0111  (121s)
+    [9/10] C3_UpStream_10                       drop=+0.0000  (124s)
+    [10/10] C4_UpStream_8                        drop=+0.0056  (143s)
+  ✓ permutation_importance_classweights.csv
+  ✓ permutation_importance_classweights.png
+
+  ── model_tabpfn_original_v35 ──
+    Baseline balanced accuracy: 0.8044
+    [1/10] C5_DownStream_5                      drop=+0.0000  (109s)
+    [2/10] DownStream_34                        drop=+0.0000  (107s)
+    [3/10] DownStream_91                        drop=+0.0000  (129s)
+    [4/10] DownStream_25                        drop=+0.0000  (142s)
+    [5/10] C3_UpStream_7                        drop=+0.0000  (145s)
+    [6/10] UpStream_64                          drop=+0.0000  (156s)
+    [7/10] C4_UpStream_3                        drop=+0.0000  (144s)
+    [8/10] DownStream_48                        drop=+0.0000  (156s)
+    [9/10] C3_UpStream_10                       drop=+0.0000  (124s)
+    [10/10] C4_UpStream_8                        drop=+0.0000  (136s)
+  ✓ permutation_importance_original.csv
+  ✓ permutation_importance_original.png
+
+  ── model_tabpfn_randomoversampler_v35 ──
+    Baseline balanced accuracy: 0.8127
+    [1/10] C5_DownStream_5                      drop=+0.0000  (335s)
+    [2/10] DownStream_34                        drop=+0.0000  (261s)
+    [3/10] DownStream_91                        drop=+0.0000  (267s)
+    [4/10] DownStream_25                        drop=+0.0000  (322s)
+    [5/10] C3_UpStream_7                        drop=+0.0000  (307s)
+    [6/10] UpStream_64                          drop=-0.0056  (331s)
+    [7/10] C4_UpStream_3                        drop=+0.0000  (513s)
+    [8/10] DownStream_48                        drop=+0.0000  (572s)
+    [9/10] C3_UpStream_10                       drop=+0.0000  (524s)
+    [10/10] C4_UpStream_8                        drop=+0.0000  (540s)
+  ✓ permutation_importance_randomoversampler.csv
+  ✓ permutation_importance_randomoversampler.png
+
+  ── model_tabpfn_randomundersampler_v35 ──
+    Baseline balanced accuracy: 0.8993
+    [1/10] C5_DownStream_5                      drop=+0.0000  (95s)
+    [2/10] DownStream_34                        drop=+0.0056  (85s)
+    [3/10] DownStream_91                        drop=+0.0000  (91s)
+    [4/10] DownStream_25                        drop=+0.0000  (100s)
+    [5/10] C3_UpStream_7                        drop=+0.0000  (92s)
+    [6/10] UpStream_64                          drop=+0.0000  (119s)
+    [7/10] C4_UpStream_3                        drop=+0.0000  (68s)
+    [8/10] DownStream_48                        drop=+0.0056  (77s)
+    [9/10] C3_UpStream_10                       drop=+0.0000  (74s)
+    [10/10] C4_UpStream_8                        drop=+0.0000  (74s)
+  ✓ permutation_importance_randomundersampler.csv
+  ✓ permutation_importance_randomundersampler.png
+
+  ── model_tabpfn_smote_v35 ──
+    Baseline balanced accuracy: 0.8595
+    [1/10] C5_DownStream_5                      drop=+0.0000  (398s)
+    [2/10] DownStream_34                        drop=+0.0000  (558s)
+    [3/10] DownStream_91                        drop=+0.0000  (500s)
+    [4/10] DownStream_25                        drop=+0.0000  (433s)
+    [5/10] C3_UpStream_7                        drop=+0.0000  (464s)
+    [6/10] UpStream_64                          drop=+0.0357  (437s)
+    [7/10] C4_UpStream_3                        drop=+0.0000  (455s)
+    [8/10] DownStream_48                        drop=+0.0000  (418s)
+    [9/10] C3_UpStream_10                       drop=+0.0000  (291s)
+    [10/10] C4_UpStream_8                        drop=+0.0000  (336s)
+  ✓ permutation_importance_smote.csv
+  ✓ permutation_importance_smote.png
+
+  ✓ permutation_importance_aggregated.png
+  ✓ permutation_importance_aggregated.csv
+
+======================================================================
+  DONE — results in Mix_Results_PoI/seed_456_v35/tabpfn_prototypes_and_permutation
+======================================================================
+================================================================================
+TABPFN EXPLAINABILITY ANALYSIS - PDP & ICE - MIX DATASET
+================================================================================
+
+Methods: PDP (Partial Dependence), ICE (Individual Conditional Expectation)
+Note: No internet connection required
+
+
+[1/6] Loading MIX dataset...
+   Training samples: 340
+   Test samples: 86
+   Features: 306
+
+[2/6] Finding TabPFN model...
+   ✓ Found: model_tabpfn_original_v35.pkl
+
+[3/4] Creating Partial Dependence Plots...
+   Using batch prediction for speed (30 samples, 15 grid points)
+   Creating PDP for features: C1_UpStream_8, C1_UpStream_9, C1_UpStream_10, C1_UpStream_7, C1, PoI
+   Progress: 1/6 2/6 3/6 4/6 5/6 6/6 
+   ✓ All PDPs completed
+   ✓ Saved: partial_dependence_plots.png
+
+[4/4] Creating ICE plots...
+   Using batch prediction for speed (10 samples, 12 grid points)
+   Creating ICE for features: C1_UpStream_8, C1_UpStream_9, C1_UpStream_10, C1_UpStream_7, C1, PoI
+   Progress: 1/6 2/6 3/6 4/6 5/6 6/6 
+   ✓ All ICE plots completed
+   ✓ Saved: ice_plots.png
+
+[5/5] Creating summary report...
+   ✓ Saved: explainability_summary.txt
+
+================================================================================
+✓ TABPFN PDP & ICE ANALYSIS COMPLETE!
+================================================================================
+
+Results saved to: Mix_Results_PoI/seed_456_v35/tabpfn_explainability
+
+Generated files:
+  * partial_dependence_plots.png
+  * ice_plots.png
+  * pdp_ice_summary.txt
+
+For LIME explanations, run: python scripts\tabpfn_lime_explanations.py mix
+(Note: LIME requires internet connection)
+
+TabPFN Explainability Runner — dataset: MIX  seed: 456
+============================================================
+
+============================================================
+  1/3  TabPFN-only SHAP (seed 456)
+============================================================
+
+============================================================
+  2/3  Prototypes & permutation importance (seed 456)
+============================================================
+
+============================================================
+  3/3  PDP / ICE plots (seed 456)
+============================================================
+
+============================================================
+All steps complete.
+All steps succeeded.
+
+--- STDERR ---
+
+  0%|          | 0/3 [00:00<?, ?it/s]
+ 33%|███▎      | 1/3 [03:04<06:08, 184.07s/it]
+ 67%|██████▋   | 2/3 [06:03<03:01, 181.44s/it]
+100%|██████████| 3/3 [08:37<00:00, 168.84s/it]
+100%|██████████| 3/3 [08:37<00:00, 172.51s/it]
