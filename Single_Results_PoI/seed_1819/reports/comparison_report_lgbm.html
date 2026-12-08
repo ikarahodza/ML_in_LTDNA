@@ -22,7 +22,7 @@
     </head>
     <body>
       <h1>Comparison Report - lgbm</h1>
-      <div class="meta">Generated: 2026-11-27 16:10:46</div>
+      <div class="meta">Generated: 2026-12-04 23:03:23</div>
       <div class="meta">Dataset: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Input_Data-Single-train.csv</div>
       <div class="small">Strategies: Original, SMOTE, RandomOverSampler, RandomUnderSampler, ClassWeights</div>
       <h2>Summary by Strategy</h2>
@@ -54,36 +54,36 @@
           </tr>
           <tr>
             <td class="strategy-name">SMOTE</td>
-            <td>0.9250</td>
-            <td>0.9250</td>
-            <td>0.9272</td>
-            <td>0.2195</td>
-            <td>0.1838</td>
-            <td>0.2183</td>
-            <td>0.8979</td>
-            <td>0.9231</td>
-          </tr>
-          <tr>
-            <td class="strategy-name">RandomOverSampler</td>
             <td>0.9750</td>
             <td>0.9750</td>
             <td>0.9760</td>
-            <td>0.1410</td>
-            <td>0.1006</td>
-            <td>0.1388</td>
+            <td>0.1563</td>
+            <td>0.1113</td>
+            <td>0.1536</td>
             <td>0.9664</td>
             <td>0.9711</td>
           </tr>
           <tr>
+            <td class="strategy-name">RandomOverSampler</td>
+            <td>0.9000</td>
+            <td>0.9058</td>
+            <td>0.9044</td>
+            <td>0.2137</td>
+            <td>0.1302</td>
+            <td>0.2072</td>
+            <td>0.8709</td>
+            <td>0.8784</td>
+          </tr>
+          <tr>
             <td class="strategy-name">RandomUnderSampler</td>
-            <td>0.8750</td>
-            <td>0.8830</td>
-            <td>0.8841</td>
-            <td>0.5079</td>
-            <td>0.4656</td>
-            <td>0.4959</td>
-            <td>0.8389</td>
-            <td>0.8494</td>
+            <td>0.9250</td>
+            <td>0.9308</td>
+            <td>0.9304</td>
+            <td>0.2858</td>
+            <td>0.1747</td>
+            <td>0.2559</td>
+            <td>0.9046</td>
+            <td>0.9068</td>
           </tr>
           <tr>
             <td class="strategy-name">ClassWeights</td>
@@ -154,16 +154,16 @@
         <tbody>
           <tr>
             <td class="strategy-name">Allele</td>
-            <td>0.8667</td>
             <td>1.0000</td>
-            <td>0.9286</td>
+            <td>1.0000</td>
+            <td>1.0000</td>
             <td>13</td>
           </tr>
           <tr>
             <td class="strategy-name">Back_Stutter</td>
             <td>1.0000</td>
-            <td>0.7000</td>
-            <td>0.8235</td>
+            <td>0.9000</td>
+            <td>0.9474</td>
             <td>10</td>
           </tr>
           <tr>
@@ -196,51 +196,9 @@
         <tbody>
           <tr>
             <td class="strategy-name">Allele</td>
-            <td>1.0000</td>
-            <td>1.0000</td>
-            <td>1.0000</td>
-            <td>13</td>
-          </tr>
-          <tr>
-            <td class="strategy-name">Back_Stutter</td>
-            <td>1.0000</td>
-            <td>0.9000</td>
-            <td>0.9474</td>
-            <td>10</td>
-          </tr>
-          <tr>
-            <td class="strategy-name">Forward_Stutter</td>
-            <td>1.0000</td>
-            <td>1.0000</td>
-            <td>1.0000</td>
-            <td>6</td>
-          </tr>
-          <tr>
-            <td class="strategy-name">Pull_Up</td>
-            <td>0.9167</td>
-            <td>1.0000</td>
-            <td>0.9565</td>
-            <td>11</td>
-          </tr>
-        </tbody>
-      </table>
-      <h3>Per-class Metrics - RandomUnderSampler</h3>
-      <table>
-        <thead>
-          <tr>
-            <th class="strategy-name">Class</th>
-            <th>Precision</th>
-            <th>Recall</th>
-            <th>F1-Score</th>
-            <th>Support</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="strategy-name">Allele</td>
-            <td>0.8571</td>
             <td>0.9231</td>
-            <td>0.8889</td>
+            <td>0.9231</td>
+            <td>0.9231</td>
             <td>13</td>
           </tr>
           <tr>
@@ -259,9 +217,51 @@
           </tr>
           <tr>
             <td class="strategy-name">Pull_Up</td>
-            <td>0.8333</td>
-            <td>0.9091</td>
-            <td>0.8696</td>
+            <td>0.8462</td>
+            <td>1.0000</td>
+            <td>0.9167</td>
+            <td>11</td>
+          </tr>
+        </tbody>
+      </table>
+      <h3>Per-class Metrics - RandomUnderSampler</h3>
+      <table>
+        <thead>
+          <tr>
+            <th class="strategy-name">Class</th>
+            <th>Precision</th>
+            <th>Recall</th>
+            <th>F1-Score</th>
+            <th>Support</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="strategy-name">Allele</td>
+            <td>0.9231</td>
+            <td>0.9231</td>
+            <td>0.9231</td>
+            <td>13</td>
+          </tr>
+          <tr>
+            <td class="strategy-name">Back_Stutter</td>
+            <td>0.8889</td>
+            <td>0.8000</td>
+            <td>0.8421</td>
+            <td>10</td>
+          </tr>
+          <tr>
+            <td class="strategy-name">Forward_Stutter</td>
+            <td>1.0000</td>
+            <td>1.0000</td>
+            <td>1.0000</td>
+            <td>6</td>
+          </tr>
+          <tr>
+            <td class="strategy-name">Pull_Up</td>
+            <td>0.9167</td>
+            <td>1.0000</td>
+            <td>0.9565</td>
             <td>11</td>
           </tr>
         </tbody>

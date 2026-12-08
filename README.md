@@ -4,10 +4,10 @@
 
 | Dataset | Best Model | Balanced Accuracy (10 seeds) |
 |---|---|---|
-| Mix (two-person mixtures) | TabPFN-3.0 (Class Weights) | **0.890 ± 0.051** |
-| Single-source | Logistic Regression (RandomOverSampler) | **0.981 ± 0.016** |
+| Mix (two-person mixtures) | TabPFN-3.5 (Class Weights) | **0.873 ± 0.059** |
+| Single-source | Extra Trees (SMOTE) / TabPFN-3.5 (Original) | **0.979 ± 0.023** / **0.979 ± 0.027** (effectively tied) |
 
-TabPFN-3.0 achieves a 21.1% relative improvement over the best Tan et al. (2025) baseline (MLP: 0.735) on the Mix dataset without any hyperparameter tuning.
+TabPFN-3.5 achieves an 18.8% relative improvement over the best Tan et al. (2025) baseline (MLP: 0.735) on the Mix dataset without any hyperparameter tuning.
 
 ---
 
@@ -24,8 +24,6 @@ TabPFN-3.0 achieves a 21.1% relative improvement over the best Tan et al. (2025)
 
 306 peak-level features per signal, including `PoI` (Point of Interest), the column identifying the specific peak location flagged in the electropherogram signal. Stratified 80:20 splits, 10 random seeds (42, 123, 456, 789, 1011, 1213, 1415, 1617, 1819, 2021).
 
-Note: SVM collapses to chance-level balanced accuracy (0.25) on the Single-source dataset — worth investigating before relying on that combination.
-
 ---
 
 ## Models
@@ -39,7 +37,7 @@ Nine classifiers evaluated across six class-imbalance strategies:
 - Random Forest (`scripts/randomForest.py`)
 
 **Transformer**
-- TabPFN-3.0 (`scripts/TabPFN.py`) — prior-data fitted network, in-context inference
+- TabPFN-3.5 (`scripts/TabPFN.py`) — prior-data fitted network, in-context inference
 
 **Traditional baselines (Tan et al. reproduction)**
 - Support Vector Machine (`scripts/svm.py`)
@@ -54,7 +52,7 @@ Nine classifiers evaluated across six class-imbalance strategies:
 ## Explainability
 
 - **SHAP** — TreeExplainer (ET, RF), native XGBoost, LinearExplainer (LR), KernelExplainer (SVM, MLP, GNB, TabPFN)
-- **DiCE** — diverse counterfactual explanations for all models
+- **DiCE** — diverse counterfactual explanations for the other eight classifiers; excluded for TabPFN due to the prohibitive cost of its counterfactual search (see permutation/prototype analysis below instead)
 - **Permutation importance** — TabPFN (top SHAP features)
 - **Prototype analysis** — nearest training instances for TabPFN predictions
 
@@ -66,7 +64,7 @@ Nine classifiers evaluated across six class-imbalance strategies:
 ML_in_LTDNA/
 ├── scripts/
 │   ├── ExTraTrees.py                      # Extra Trees
-│   ├── TabPFN.py                          # TabPFN-3.0
+│   ├── TabPFN.py                          # TabPFN-3.5
 │   ├── XGBoost.py                         # XGBoost
 │   ├── lightGBM.py                        # LightGBM
 │   ├── randomForest.py                    # Random Forest
@@ -77,34 +75,36 @@ ML_in_LTDNA/
 │   ├── helper_functions.py                # Shared utilities
 │   ├── model_colors.py                    # Consistent colour scheme for figures
 │   ├── MLtoPeak-STEP1.py                  # Data preprocessing
-│   ├── run_multi_seed_training.py         # Run all models across 10 seeds
-│   ├── run_tabpfn_all_seeds.py            # Run TabPFN-3.0 across 10 seeds (own script)
-│   ├── aggregate_multi_seed_results.py    # Aggregate seed results → JSON
+│   ├── run_multi_seed_training.py         # Run the 8 non-TabPFN models across 10 seeds
+│   ├── run_tabpfn_train_explain_cycle.py  # Train → explain → delete .pkl, one TabPFN seed at a time (disk-safe; recommended)
+│   ├── run_tabpfn_explainability.py       # TabPFN explainability for one dataset/seed (called by the cycle script above)
+│   ├── run_tabpfn_all_seeds.py            # Legacy: trains all TabPFN seeds without the per-seed delete step; can fill disk on constrained hosts
+│   ├── aggregate_multi_seed_results.py    # Aggregate seed results → JSON/CSV (all 9 models)
 │   ├── generate_model_comparison_figures.py  # Figure 2 and Figure 3
 │   ├── generate_multiseed_violin_plot.py  # Figure 1
 │   ├── generate_pr_curves.py              # Figure 5
 │   ├── redraw_publication_figures.py      # Figure 4 and Figure 6
-│   ├── compute_tabpfn_shap.py             # SHAP for TabPFN
-│   ├── shap_comprehensive_analysis.py     # SHAP for tree models
-│   ├── dice_explainability.py             # DiCE counterfactuals
-│   └── tabpfn_prototypes_and_permutation.py  # Permutation importance + prototypes
+│   ├── compute_tabpfn_shap.py             # SHAP for TabPFN (fits fresh; avoids pickling TabPFN)
+│   ├── shap_comprehensive_analysis.py     # SHAP for the other 8 models
+│   ├── dice_explainability.py             # DiCE counterfactuals (skips TabPFN — see Explainability above)
+│   └── tabpfn_prototypes_and_permutation.py  # Permutation importance + prototypes (TabPFN only)
 │
 ├── Mix_Results_PoI/                       # Mix dataset results, PoI feature included (current/primary)
 │   ├── data/                              # Seed-42 predictions + error-analysis CSVs (all models)
 │   ├── figures/                           # Publication figures (Figures 1–7)
-│   ├── models/                            # Trained model pickles (seed 42)
+│   ├── models/                            # Trained model pickles, seed 42 only
 │   ├── reports/
 │   │   ├── combined_results.json          # Seed-42 results, non-TabPFN models
-│   │   ├── combined_results_v3.json       # Seed-42 results, TabPFN-3.0
+│   │   ├── combined_results_v35.json      # Seed-42 results, TabPFN-3.5
 │   │   └── combined_report_all_models*.html
 │   ├── multi_seed_aggregated/
-│   │   └── aggregated_results.json        # Mean ± SD across 10 seeds (non-TabPFN models)
+│   │   └── aggregated_results.{json,csv}  # Mean ± SD across 10 seeds, all 9 models including TabPFN
 │   ├── seed_123/ … seed_2021/             # Per-seed results, non-TabPFN models (seeds 2–10)
-│   ├── seed_123_v3/ … seed_2021_v3/       # Per-seed results, TabPFN-3.0 (seeds 2–10)
+│   ├── seed_123_v35/ … seed_2021_v35/     # Per-seed results, TabPFN-3.5 (seeds 2–10); models/ left empty — .pkl deleted right after explainability to save disk (see run_tabpfn_train_explain_cycle.py)
 │   ├── shap_explainability/               # SHAP bar plots and CSVs
 │   ├── permutation_importance/            # Permutation importance (all models)
 │   ├── tabpfn_prototypes_and_permutation/ # TabPFN prototype + permutation importance
-│   └── dice_explainability/               # DiCE aggregated feature changes
+│   └── dice_explainability/               # DiCE aggregated feature changes (8 non-TabPFN models)
 │
 ├── Single_Results_PoI/                    # Same structure — single-source dataset, PoI included
 │
@@ -121,18 +121,18 @@ ML_in_LTDNA/
 
 ```
 python >= 3.11
-scikit-learn==1.6.1
-tabpfn==9.2.0
-xgboost==2.0.3
-lightgbm==3.4.2
-imbalanced-learn==0.11.2
+numpy==1.26.4
 pandas==2.2.2
-numpy==1.25.2
 matplotlib==3.8.1
+scikit-learn==1.6.1
 joblib==1.6.0
-jsonschema==4.23.0
+imbalanced-learn==0.12.4
+tabpfn==9.2.0
+dice-ml==0.12
+seaborn==0.13.2
+shap==0.49.1
 ```
-See `requirements_pinned.txt` for the exact pinned set (also includes `shap` and `dice-ml` for the explainability scripts).
+This is the exact content of `requirements_pinned.txt`. `xgboost`, `lightgbm`, and `jsonschema` are also required but are not currently pinned there (installed unpinned); versions known to work are `xgboost==3.1.2`, `lightgbm==4.6.0`, `jsonschema==4.23.0`.
 
 Install:
 ```bash
@@ -169,9 +169,10 @@ Replace `mix` with `single` for the single-source dataset. Results are written t
 ### Run multi-seed training (10 seeds, all models)
 ```bash
 python scripts/run_multi_seed_training.py mix
+python scripts/run_tabpfn_train_explain_cycle.py --datasets mix   # TabPFN: train -> explain -> delete .pkl, per seed
 python scripts/aggregate_multi_seed_results.py
-python scripts/run_tabpfn_all_seeds.py mix   # TabPFN-3.0 runs separately
 ```
+`run_tabpfn_train_explain_cycle.py` is the recommended way to run TabPFN across all seeds — it trains, immediately runs that seed's explainability, then deletes its `.pkl` files before moving on, so disk never holds more than one seed's models at once. The older `run_tabpfn_all_seeds.py` keeps every seed's models on disk simultaneously and can fill a small-disk host.
 
 ### Regenerate publication figures
 ```bash

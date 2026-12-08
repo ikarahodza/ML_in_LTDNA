@@ -310,27 +310,28 @@ def run_prototype_analysis(X_train, X_test, y_train, y_test, model_stems, X_test
 # ---------------------------------------------------------------------------
 
 def load_top_shap_features(n=PERM_TOP_N):
-    """Read aggregated (cross-model) SHAP CSV and return the top-N feature names.
+    """Read TabPFN's own per-model SHAP importance CSV and return the top-N
+    feature names, so permutation importance is evaluated on the features
+    that actually matter to TabPFN rather than to the cross-model average.
 
-    Falls back to the TabPFN-only SHAP importance CSV (compute_tabpfn_shap.py's
-    output) when the cross-model aggregate doesn't exist for this seed — that
-    aggregate is only ever computed once, for seed 42.
+    Falls back to the cross-model aggregate SHAP CSV only if TabPFN's own
+    per-model SHAP ranking hasn't been computed for this seed.
     """
-    fallback = Path(f'{RESULTS_FOLDER}/{SEED_SUBDIR}shap_explainability/'
-                     f'model_tabpfn_original_v35/shap_importance_model_tabpfn_original_v35.csv')
-    if SHAP_CSV.exists():
+    own = Path(f'{RESULTS_FOLDER}/{SEED_SUBDIR}shap_explainability/'
+               f'model_tabpfn_original_v35/shap_importance_model_tabpfn_original_v35.csv')
+    if own.exists():
+        agg = pd.read_csv(own, index_col='feature')
+        sort_col = 'mean_abs_shap'
+    elif SHAP_CSV.exists():
+        print(f"  (no TabPFN-only SHAP for seed {SEED}; falling back to cross-model aggregate {SHAP_CSV})")
         agg = pd.read_csv(SHAP_CSV, index_col=0)
         sort_col = 'mean'
-    elif fallback.exists():
-        print(f"  (no cross-model aggregate for seed {SEED}; using TabPFN-only SHAP from {fallback})")
-        agg = pd.read_csv(fallback, index_col='feature')
-        sort_col = 'mean_abs_shap'
     else:
-        print(f"  ⚠ No SHAP CSV found at {SHAP_CSV} or {fallback}")
-        print("    Run compute_tabpfn_shap.py (and shap_comprehensive_analysis.py for seed 42) first.")
+        print(f"  ⚠ No SHAP CSV found at {own} or {SHAP_CSV}")
+        print("    Run shap_comprehensive_analysis.py for this seed first.")
         return None
     top_features = agg.sort_values(sort_col, ascending=False).head(n).index.tolist()
-    print(f"  Top {n} features from SHAP aggregation:")
+    print(f"  Top {n} features from TabPFN's own SHAP ranking:")
     for i, f in enumerate(top_features, 1):
         print(f"    {i:2d}. {f}")
     return top_features

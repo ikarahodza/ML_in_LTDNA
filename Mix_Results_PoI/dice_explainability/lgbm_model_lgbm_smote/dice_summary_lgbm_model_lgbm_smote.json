@@ -1,28 +1,28 @@
 {
   "model": "lgbm_model_lgbm_smote",
-  "total_counterfactuals": 136,
+  "total_counterfactuals": 144,
   "top10_features_by_change_magnitude": {
-    "C3_DownStream_2": 2990.9479227805145,
-    "DownStream_44": 2964.120914797353,
-    "C1_DownStream_4": 2826.9619816015443,
-    "UpStream_52": 2723.7160031475,
-    "DownStream_74": 2427.0515206727205,
-    "C2_DownStream_3": 2369.3298596947056,
-    "C4_DownStream_2": 2358.1453284185295,
-    "C1_UpStream_9": 2265.094133686544,
-    "C3_UpStream_10": 2087.8230083955887,
-    "C4": 1994.8695846541912
+    "C1_UpStream_6": 3489.5764864450693,
+    "C1_UpStream_9": 2601.4914464127082,
+    "C1_DownStream_2": 2455.765316533229,
+    "DownStream_4": 2420.129619208139,
+    "C5_DownStream_3": 2419.7300991583334,
+    "C2_UpStream_10": 2157.1533694546943,
+    "DownStream_74": 2083.1737702258333,
+    "UpStream_54": 2078.3501946794445,
+    "DownStream_72": 2053.5800576779166,
+    "C2_DownStream_3": 2021.1610119838192
   },
   "top10_features_by_change_frequency": {
-    "DownStream_44": 0.2867647058823529,
-    "DownStream_40": 0.23529411764705882,
-    "UpStream_52": 0.23529411764705882,
-    "UpStream_63": 0.20588235294117646,
-    "C1_DownStream_4": 0.20588235294117646,
-    "UpStream_98": 0.19117647058823528,
-    "DownStream_5": 0.19117647058823528,
-    "DownStream_60": 0.17647058823529413,
-    "C4_UpStream_1": 0.16911764705882354,
-    "UpStream_97": 0.16911764705882354
+    "DownStream_4": 0.3611111111111111,
+    "DownStream_39": 0.2708333333333333,
+    "UpStream_54": 0.24305555555555555,
+    "UpStream_94": 0.2152777777777778,
+    "UpStream_64": 0.1875,
+    "DownStream_44": 0.18055555555555555,
+    "DownStream_12": 0.18055555555555555,
+    "C1_UpStream_6": 0.1736111111111111,
+    "UpStream_58": 0.16666666666666666,
+    "UpStream_68": 0.1597222222222222
   }
 }

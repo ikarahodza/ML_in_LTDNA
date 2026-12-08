@@ -77,12 +77,16 @@ X_train, X_test, y_train, y_test, train_idx, test_idx = train_test_split(
 
 # Use shared helpers from `helper_functions.py` as `hf`
 
-def train_eval_plot(X_tr, y_tr, title, strategy_name, class_weight=None):
-    # Split training data for early stopping validation
-    X_tr_split, X_val_split, y_tr_split, y_val_split = train_test_split(
-        X_tr, y_tr, test_size=0.15, random_state=RANDOM_SEED, stratify=y_tr
-    )
+# Early-stopping validation split carved out of the training data BEFORE any
+# resampling is applied, and shared across all strategies, so the validation
+# set used for early stopping never contains synthetic (SMOTE) or duplicated
+# (RandomOverSampler) points, and is never drawn from the reduced
+# RandomUnderSampler pool.
+X_tr_split, X_val_split, y_tr_split, y_val_split = train_test_split(
+    X_train, y_train, test_size=0.15, random_state=RANDOM_SEED, stratify=y_train
+)
 
+def train_eval_plot(X_tr, y_tr, title, strategy_name, class_weight=None):
     model = LGBMClassifier(
         n_estimators=1000,  # Increased for early stopping
         max_depth=6,
@@ -93,7 +97,7 @@ def train_eval_plot(X_tr, y_tr, title, strategy_name, class_weight=None):
         verbose=-1
     )
     model.fit(
-        X_tr_split, y_tr_split,
+        X_tr, y_tr,
         eval_set=[(X_val_split, y_val_split)],
         callbacks=[lgb.early_stopping(stopping_rounds=50, verbose=False)]
     )
@@ -187,11 +191,11 @@ def train_eval_plot(X_tr, y_tr, title, strategy_name, class_weight=None):
     return model, assets
 
 strategies = {
-    "Original": (X_train, y_train, None),
-    "SMOTE": SMOTE(random_state=RANDOM_SEED).fit_resample(X_train, y_train) + (None,),
-    "RandomOverSampler": RandomOverSampler(random_state=RANDOM_SEED).fit_resample(X_train, y_train) + (None,),
-    "RandomUnderSampler": RandomUnderSampler(random_state=RANDOM_SEED).fit_resample(X_train, y_train) + (None,),
-    "ClassWeights": (X_train, y_train, 'balanced'),
+    "Original": (X_tr_split, y_tr_split, None),
+    "SMOTE": SMOTE(random_state=RANDOM_SEED).fit_resample(X_tr_split, y_tr_split) + (None,),
+    "RandomOverSampler": RandomOverSampler(random_state=RANDOM_SEED).fit_resample(X_tr_split, y_tr_split) + (None,),
+    "RandomUnderSampler": RandomUnderSampler(random_state=RANDOM_SEED).fit_resample(X_tr_split, y_tr_split) + (None,),
+    "ClassWeights": (X_tr_split, y_tr_split, 'balanced'),
 }
 
 models = {}
