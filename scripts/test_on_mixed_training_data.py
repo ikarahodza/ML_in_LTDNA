@@ -109,7 +109,7 @@ def parse_stem(stem, dataset):
 
 all_models = []
 for dataset in ['Mix', 'Single']:
-    models_dir = PROJECT_ROOT / f"{dataset}_Results" / "models"
+    models_dir = PROJECT_ROOT / f"{dataset}_Results_PoI" / "models"
     if not models_dir.exists():
         continue
     for pkl in sorted(models_dir.glob("*.pkl")):

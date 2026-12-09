@@ -145,7 +145,7 @@ repository root containing your Prior Labs API token (nothing else):
 echo "your_token_here" > tabpfn.key
 ```
 Scripts that use TabPFN read this file automatically and set `TABPFN_TOKEN` for you.
-`tabpfn.key` is listed in `.gitignore` — never commit it.
+`tabpfn.key` is listed in `.gitignore`
 
 ---
 
@@ -173,14 +173,6 @@ python scripts/run_tabpfn_train_explain_cycle.py --datasets mix   # TabPFN: trai
 python scripts/aggregate_multi_seed_results.py
 ```
 `run_tabpfn_train_explain_cycle.py` is the recommended way to run TabPFN across all seeds — it trains, immediately runs that seed's explainability, then deletes its `.pkl` files before moving on, so disk never holds more than one seed's models at once. The older `run_tabpfn_all_seeds.py` keeps every seed's models on disk simultaneously and can fill a small-disk host.
-
-### Regenerate publication figures
-```bash
-python scripts/generate_multiseed_violin_plot.py       # Figure 1
-python scripts/generate_model_comparison_figures.py    # Figure 2, 3
-python scripts/redraw_publication_figures.py           # Figure 4, 6
-python scripts/generate_pr_curves.py                   # Figure 5
-```
 
 ### Run explainability
 ```bash
