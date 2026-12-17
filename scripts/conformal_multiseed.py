@@ -13,9 +13,10 @@ calibration/test; to reduce single-split noise that inner split is resampled
 N_INNER times and averaged to one point estimate per seed (this averaging is
 NOT reported as uncertainty -- only the cross-seed spread is).
 
-Models: TabPFN 3.5 (Class Weights), Extra Trees (SMOTE), LightGBM (SMOTE),
-XGBoost (SMOTE) -- the same best-strategy top-4 models as the original
-notebook.
+Models: TabPFN 3.5 (Class Weights), Extra Trees (SMOTE), Random Forest (SMOTE),
+LightGBM (SMOTE), XGBoost (SMOTE) -- the five best-strategy models reported in
+Table~2 of the paper (Random Forest added so the conformal analysis covers the
+same top-performing models as the rest of the comparison).
 """
 import os
 import numpy as np
@@ -32,6 +33,7 @@ RESULTS = os.path.join(PROJECT_ROOT, 'Mix_Results_PoI')
 MODELS = [
     ('tabpfn', 'TabPFN (Class Weights)', 'predictions_tabpfn_classweights_v35.csv', True),
     ('extratrees', 'Extra Trees (SMOTE)', 'predictions_extratrees_smote.csv', False),
+    ('randomforest', 'Random Forest (SMOTE)', 'predictions_randomforest_smote.csv', False),
     ('lgbm', 'LightGBM (SMOTE)', 'predictions_lgbm_smote.csv', False),
     ('xgboost', 'XGBoost (SMOTE)', 'predictions_xgboost_smote.csv', False),
 ]

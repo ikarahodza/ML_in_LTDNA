@@ -82,7 +82,7 @@ model_order = (df.groupby('model')['balanced_accuracy']
                  .index.tolist())
 
 # ── Plot ──────────────────────────────────────────────────────────────────────
-fig, ax = plt.subplots(figsize=(12, 5.5))
+fig, ax = plt.subplots(figsize=(14, 6.5))
 
 positions = range(len(model_order))
 color_map = {m: DISPLAY_COLORS.get(m, '#607d8b') for m in model_order}
@@ -130,22 +130,26 @@ for (name, val), ls, rc in zip(TAN_BASELINES.items(), line_styles, ref_colors):
                label=f'Tan et al. {name} = {val:.3f}')
 
 ax.set_xticks(list(positions))
-ax.set_xticklabels(model_order, fontsize=10)
-ax.set_ylabel('Balanced Accuracy', fontsize=11)
+ax.set_xticklabels(model_order, fontsize=18, rotation=20, ha='right')
+ax.set_ylabel('Balanced Accuracy', fontsize=20)
 ax.set_ylim(0.38, 1.01)
 ax.set_xlim(-0.6, len(model_order) - 0.4)
 ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: f'{x:.2f}'))
+ax.tick_params(axis='y', labelsize=18)
 ax.grid(axis='y', linestyle='--', alpha=0.4, linewidth=0.8)
 ax.set_axisbelow(True)
 
 # Tan et al. legend
+# NOTE: this figure is embedded at double-column width in the paper (figure*,
+# not a single-column figure), so these font sizes only need a modest (~25%)
+# bump over a "native" reading size, not a large one.
 tan_handles = [
     plt.Line2D([0], [0], color=rc, linestyle=ls, linewidth=1.5, label=f'Tan et al. {n} ({v:.3f})')
     for (n, v), ls, rc in zip(TAN_BASELINES.items(), line_styles, ref_colors)
 ]
-ax.legend(handles=tan_handles, fontsize=8.5, loc='lower right',
+ax.legend(handles=tan_handles, fontsize=16, loc='upper right',
           framealpha=0.9, title='Reference baselines (single seed, 70:30 split)',
-          title_fontsize=8)
+          title_fontsize=17)
 
 plt.tight_layout()
 out_path = os.path.join(FIG_DIR, 'multiseed_violin_plot.png')

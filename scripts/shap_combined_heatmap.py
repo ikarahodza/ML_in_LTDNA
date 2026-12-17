@@ -23,8 +23,7 @@ TOP_N_PER_MODEL = 8
 RANK_CAP = 60  # ranks worse than this are shown as a single "low importance" shade
 
 MODELS = [
-    ('TabPFN (Original)', 'model_tabpfn_original_v35', 'shap_importance_model_tabpfn_original_v35.csv'),
-    ('ExtraTrees (SMOTE)', 'extratrees_model_extratrees_smote', 'shap_importance_extratrees_model_extratrees_smote.csv'),
+    ('Extra Trees (SMOTE)', 'extratrees_model_extratrees_smote', 'shap_importance_extratrees_model_extratrees_smote.csv'),
     ('LightGBM (SMOTE)', 'lgbm_model_lgbm_smote', 'shap_importance_lgbm_model_lgbm_smote.csv'),
     ('Random Forest (SMOTE)', 'model_randomforest_smote', 'shap_importance_model_randomforest_smote.csv'),
 ]

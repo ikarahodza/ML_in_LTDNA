@@ -1,0 +1,85 @@
+Loaded 426 signals, 306 features, 108 locus groups
+
+=== seed 42 ===
+train=369 test=57 (groups: train=88, test=20, overlap=0)
+TabPFN (Class Weights):   BA=0.9571
+ExtraTrees (SMOTE):       BA=0.7955
+Random Forest (SMOTE):    BA=0.7955
+LightGBM (SMOTE):         BA=0.7601
+
+=== seed 123 ===
+train=348 test=78 (groups: train=90, test=18, overlap=0)
+TabPFN (Class Weights):   BA=0.8407
+ExtraTrees (SMOTE):       BA=0.7234
+Random Forest (SMOTE):    BA=0.7236
+LightGBM (SMOTE):         BA=0.7859
+
+=== seed 456 ===
+train=351 test=75 (groups: train=88, test=20, overlap=0)
+TabPFN (Class Weights):   BA=0.9323
+ExtraTrees (SMOTE):       BA=0.9312
+Random Forest (SMOTE):    BA=0.7385
+LightGBM (SMOTE):         BA=0.6677
+
+=== seed 789 ===
+train=337 test=89 (groups: train=85, test=23, overlap=0)
+TabPFN (Class Weights):   BA=0.8130
+ExtraTrees (SMOTE):       BA=0.7597
+Random Forest (SMOTE):    BA=0.8287
+LightGBM (SMOTE):         BA=0.7461
+
+=== seed 1011 ===
+train=334 test=92 (groups: train=86, test=22, overlap=0)
+TabPFN (Class Weights):   BA=0.8917
+ExtraTrees (SMOTE):       BA=0.8038
+Random Forest (SMOTE):    BA=0.7682
+LightGBM (SMOTE):         BA=0.8415
+
+=== seed 1213 ===
+train=326 test=100 (groups: train=84, test=24, overlap=0)
+TabPFN (Class Weights):   BA=0.9007
+ExtraTrees (SMOTE):       BA=0.8441
+Random Forest (SMOTE):    BA=0.7558
+LightGBM (SMOTE):         BA=0.7201
+
+=== seed 1415 ===
+train=306 test=120 (groups: train=84, test=24, overlap=0)
+TabPFN (Class Weights):   BA=0.8588
+ExtraTrees (SMOTE):       BA=0.8668
+Random Forest (SMOTE):    BA=0.7923
+LightGBM (SMOTE):         BA=0.7898
+
+=== seed 1617 ===
+train=345 test=81 (groups: train=88, test=20, overlap=0)
+TabPFN (Class Weights):   BA=0.8419
+ExtraTrees (SMOTE):       BA=0.7246
+Random Forest (SMOTE):    BA=0.7310
+LightGBM (SMOTE):         BA=0.6994
+
+=== seed 1819 ===
+train=352 test=74 (groups: train=88, test=20, overlap=0)
+TabPFN (Class Weights):   BA=0.8110
+ExtraTrees (SMOTE):       BA=0.7222
+Random Forest (SMOTE):    BA=0.6898
+LightGBM (SMOTE):         BA=0.6055
+
+=== seed 2021 ===
+train=341 test=85 (groups: train=87, test=21, overlap=0)
+TabPFN (Class Weights):   BA=0.9105
+ExtraTrees (SMOTE):       BA=0.8684
+Random Forest (SMOTE):    BA=0.8684
+LightGBM (SMOTE):         BA=0.8769
+
+======================================================================
+Grouped (locus-safe) vs. original (signal-level) split, 10-seed mean +/- SD
+======================================================================
+TabPFN (Class Weights)        grouped=0.876+/-0.050  original=0.883+/-0.053  delta=+0.007
+ExtraTrees (SMOTE)            grouped=0.804+/-0.073  original=0.828+/-0.065  delta=+0.024
+Random Forest (SMOTE)         grouped=0.769+/-0.053  original=0.806+/-0.041  delta=+0.037
+LightGBM (SMOTE)              grouped=0.749+/-0.081  original=0.804+/-0.058  delta=+0.055
+
+Saved: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\multi_seed_aggregated\grouped_cv_leakage_check.csv
+
+Original ranking:  ['TabPFN (Class Weights)', 'ExtraTrees (SMOTE)', 'Random Forest (SMOTE)', 'LightGBM (SMOTE)']
+Grouped ranking:   ['TabPFN (Class Weights)', 'ExtraTrees (SMOTE)', 'Random Forest (SMOTE)', 'LightGBM (SMOTE)']
+Ranking preserved: True

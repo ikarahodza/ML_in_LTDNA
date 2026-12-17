@@ -1,0 +1,76 @@
+Loaded 426 signals, 306 features
+
+=== seed 42 ===
+TabPFN       chosen=Original             inner_BA=0.8437  test_BA=0.8980
+ExtraTrees   chosen=RandomUnderSampler   inner_BA=0.8322  test_BA=0.8671
+RandomForest chosen=SMOTE                inner_BA=0.7708  test_BA=0.8022
+LightGBM     chosen=ClassWeights         inner_BA=0.7705  test_BA=0.8241
+
+=== seed 123 ===
+TabPFN       chosen=Original             inner_BA=0.8619  test_BA=0.9320
+ExtraTrees   chosen=SMOTE                inner_BA=0.7838  test_BA=0.8328
+RandomForest chosen=RandomUnderSampler   inner_BA=0.7633  test_BA=0.7595
+LightGBM     chosen=ClassWeights         inner_BA=0.7612  test_BA=0.7995
+
+=== seed 456 ===
+TabPFN       chosen=Original             inner_BA=0.9046  test_BA=0.8044
+ExtraTrees   chosen=RandomUnderSampler   inner_BA=0.8197  test_BA=0.8303
+RandomForest chosen=RandomUnderSampler   inner_BA=0.7479  test_BA=0.7567
+LightGBM     chosen=ClassWeights         inner_BA=0.7696  test_BA=0.7214
+
+=== seed 789 ===
+TabPFN       chosen=Original             inner_BA=0.9683  test_BA=0.8522
+ExtraTrees   chosen=SMOTE                inner_BA=0.8051  test_BA=0.9344
+RandomForest chosen=SMOTE                inner_BA=0.7514  test_BA=0.8598
+LightGBM     chosen=ClassWeights         inner_BA=0.8034  test_BA=0.7304
+
+=== seed 1011 ===
+TabPFN       chosen=ClassWeights         inner_BA=0.8474  test_BA=0.8386
+ExtraTrees   chosen=SMOTE                inner_BA=0.7940  test_BA=0.7827
+RandomForest chosen=SMOTE                inner_BA=0.7673  test_BA=0.7879
+LightGBM     chosen=RandomOverSampler    inner_BA=0.7575  test_BA=0.7754
+
+=== seed 1213 ===
+TabPFN       chosen=Original             inner_BA=0.9242  test_BA=0.7977
+ExtraTrees   chosen=SMOTE                inner_BA=0.8409  test_BA=0.8112
+RandomForest chosen=RandomOverSampler    inner_BA=0.7690  test_BA=0.7287
+LightGBM     chosen=ClassWeights         inner_BA=0.7740  test_BA=0.7856
+
+=== seed 1415 ===
+TabPFN       chosen=ClassWeights         inner_BA=0.9256  test_BA=0.8591
+ExtraTrees   chosen=RandomUnderSampler   inner_BA=0.7916  test_BA=0.8337
+RandomForest chosen=SMOTE                inner_BA=0.8043  test_BA=0.7727
+LightGBM     chosen=SMOTE                inner_BA=0.7618  test_BA=0.8810
+
+=== seed 1617 ===
+TabPFN       chosen=ClassWeights         inner_BA=0.8726  test_BA=0.9389
+ExtraTrees   chosen=RandomUnderSampler   inner_BA=0.8014  test_BA=0.8417
+RandomForest chosen=SMOTE                inner_BA=0.7642  test_BA=0.8469
+LightGBM     chosen=RandomOverSampler    inner_BA=0.7784  test_BA=0.7387
+
+=== seed 1819 ===
+TabPFN       chosen=Original             inner_BA=0.9613  test_BA=0.8272
+ExtraTrees   chosen=SMOTE                inner_BA=0.8214  test_BA=0.7481
+RandomForest chosen=SMOTE                inner_BA=0.7832  test_BA=0.7838
+LightGBM     chosen=ClassWeights         inner_BA=0.7966  test_BA=0.7755
+
+=== seed 2021 ===
+TabPFN       chosen=RandomOverSampler    inner_BA=0.8782  test_BA=0.8779
+ExtraTrees   chosen=RandomUnderSampler   inner_BA=0.7600  test_BA=0.8142
+RandomForest chosen=SMOTE                inner_BA=0.7698  test_BA=0.8809
+LightGBM     chosen=ClassWeights         inner_BA=0.7919  test_BA=0.8167
+
+======================================================================
+Nested-selection (unbiased) vs. original (best-of-5-on-test) BA, 10-seed mean +/- SD
+======================================================================
+TabPFN         nested=0.863+/-0.049  original=0.883+/-0.053 (ClassWeights)  delta=+0.020  chosen_strategies={'Original': 6, 'ClassWeights': 3, 'RandomOverSampler': 1}
+ExtraTrees     nested=0.830+/-0.049  original=0.828+/-0.065 (SMOTE)  delta=-0.002  chosen_strategies={'RandomUnderSampler': 5, 'SMOTE': 5}
+RandomForest   nested=0.798+/-0.049  original=0.806+/-0.041 (SMOTE)  delta=+0.008  chosen_strategies={'SMOTE': 7, 'RandomUnderSampler': 2, 'RandomOverSampler': 1}
+LightGBM       nested=0.785+/-0.049  original=0.804+/-0.058 (SMOTE)  delta=+0.019  chosen_strategies={'ClassWeights': 7, 'RandomOverSampler': 2, 'SMOTE': 1}
+
+Saved: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\multi_seed_aggregated\strategy_selection_bias_detail.csv
+Saved: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\multi_seed_aggregated\strategy_selection_bias_summary.csv
+
+Original ranking: ['TabPFN', 'ExtraTrees', 'RandomForest', 'LightGBM']
+Nested ranking:   ['TabPFN', 'ExtraTrees', 'RandomForest', 'LightGBM']
+Ranking preserved: True

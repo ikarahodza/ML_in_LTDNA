@@ -4,10 +4,10 @@
 
 | Dataset | Best Model | Balanced Accuracy (10 seeds) |
 |---|---|---|
-| Mix (two-person mixtures) | TabPFN-3.5 (Class Weights) | **0.873 ± 0.059** |
+| Mix (two-person mixtures) | TabPFN-3.5 (Class Weights) | **0.883 ± 0.053** |
 | Single-source | Extra Trees (SMOTE) / TabPFN-3.5 (Original) | **0.979 ± 0.023** / **0.979 ± 0.027** (effectively tied) |
 
-TabPFN-3.5 achieves an 18.8% relative improvement over the best Tan et al. (2025) baseline (MLP: 0.735) on the Mix dataset without any hyperparameter tuning.
+TabPFN-3.5 achieves a 20.2% relative improvement over the best Tan et al. (2025) baseline (MLP: 0.735) on the Mix dataset without any hyperparameter tuning.
 
 ---
 
@@ -139,8 +139,11 @@ Install:
 pip install -r requirements_pinned.txt
 ```
 
-**TabPFN API key**: Required for TabPFN inference. Create a `tabpfn.key` file in the
-repository root containing your Prior Labs API token (nothing else):
+**TabPFN API key**: Required once, to authenticate the download of TabPFN's pretrained
+model weights from Prior Labs. After that one-time download, TabPFN inference itself
+runs entirely locally on your own hardware — no case data is sent to Prior Labs or any
+external server. Create a `tabpfn.key` file in the repository root containing your Prior
+Labs API token (nothing else):
 ```bash
 echo "your_token_here" > tabpfn.key
 ```
