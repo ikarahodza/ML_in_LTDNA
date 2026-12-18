@@ -87,7 +87,11 @@ ML_in_LTDNA/
 │   ├── compute_tabpfn_shap.py             # SHAP for TabPFN (fits fresh; avoids pickling TabPFN)
 │   ├── shap_comprehensive_analysis.py     # SHAP for the other 8 models
 │   ├── dice_explainability.py             # DiCE counterfactuals (skips TabPFN — see Explainability above)
-│   └── tabpfn_prototypes_and_permutation.py  # Permutation importance + prototypes (TabPFN only)
+│   ├── tabpfn_prototypes_and_permutation.py  # Permutation importance + prototypes (TabPFN only)
+│   ├── tabpfn_grouped_permutation_importance.py  # TabPFN grouped permutation importance (17 feature groups, 10 seeds x 2 repeats)
+│   ├── conformal_multiseed.py             # Split conformal prediction, multi-seed (Table: conformal prediction)
+│   ├── grouped_cv_leakage_check.py        # Leave-one-block-out robustness check (Table: robustness checks)
+│   └── strategy_selection_bias_check.py   # Nested-selection robustness check (Table: robustness checks)
 │
 ├── Mix_Results_PoI/                       # Mix dataset results, PoI feature included (current/primary)
 │   ├── data/                              # Seed-42 predictions + error-analysis CSVs (all models)
@@ -98,7 +102,11 @@ ML_in_LTDNA/
 │   │   ├── combined_results_v35.json      # Seed-42 results, TabPFN-3.5
 │   │   └── combined_report_all_models*.html
 │   ├── multi_seed_aggregated/
-│   │   └── aggregated_results.{json,csv}  # Mean ± SD across 10 seeds, all 9 models including TabPFN
+│   │   ├── aggregated_results.{json,csv}  # Mean ± SD across 10 seeds, all 9 models including TabPFN
+│   │   ├── conformal_multiseed.csv        # Split conformal prediction, multi-seed
+│   │   ├── grouped_cv_leakage_check.csv   # Leave-one-block-out results
+│   │   ├── strategy_selection_bias_{summary,detail}.csv  # Nested-selection results
+│   │   └── tabpfn_grouped_permutation_{summary,detail}.csv  # TabPFN grouped permutation importance
 │   ├── seed_123/ … seed_2021/             # Per-seed results, non-TabPFN models (seeds 2–10)
 │   ├── seed_123_v35/ … seed_2021_v35/     # Per-seed results, TabPFN-3.5 (seeds 2–10); models/ left empty — .pkl deleted right after explainability to save disk (see run_tabpfn_train_explain_cycle.py)
 │   ├── shap_explainability/               # SHAP bar plots and CSVs
