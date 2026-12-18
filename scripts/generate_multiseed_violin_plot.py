@@ -23,17 +23,17 @@ os.makedirs(FIG_DIR, exist_ok=True)
 
 SEEDS = [42, 123, 456, 789, 1011, 1213, 1415, 1617, 1819, 2021]
 
-# Best strategy per model (based on 10-seed mean balanced accuracy)
+# Best strategy per model (must match Table 2 / tab:model-performance exactly)
 MODELS = [
     ('tabpfn',              'ClassWeights',     'TabPFN'),
     ('extratrees',          'SMOTE',            'Extra Trees'),
     ('lgbm',                'SMOTE',            'LightGBM'),
     ('randomforest',        'SMOTE',            'Random Forest'),
     ('xgboost',             'SMOTE',            'XGBoost'),
-    ('logistic_regression', 'SMOTE',            'LR'),
-    ('mlp',                 'RandomOverSampler','MLP'),
+    ('logistic_regression', 'ClassWeights',     'LR'),
+    ('mlp',                 'SMOTE',            'MLP'),
     ('svm',                 'SMOTE',            'SVM'),
-    ('gnb',                 'SMOTE',            'GNB'),
+    ('gnb',                 'Original',         'GNB'),
 ]
 
 # Tan et al. (2025) single-seed Mix baselines for reference lines

@@ -2,7 +2,7 @@
 <head><meta charset="utf-8"><title>Combined Comparison Report</title></head>
 <body>
 <h1>Combined Comparison Report</h1>
-<div>Generated: 2026-12-04 22:46:12</div>
+<div>Generated: 2026-12-18 10:08:35</div>
 <h2>Model: extratrees</h2>
 <table border="1" cellpadding="6" cellspacing="0">
 <tr><th>Strategy</th><th>Accuracy</th><th>Balanced Accuracy</th><th>F1 (macro)</th><th>MSE</th><th>Log Loss</th><th>Informedness</th><th>Markedness</th></tr>
@@ -144,9 +144,9 @@
 <table border="1" cellpadding="6" cellspacing="0">
 <tr><th>Strategy</th><th>Accuracy</th><th>Balanced Accuracy</th><th>F1 (macro)</th><th>MSE</th><th>Log Loss</th><th>Informedness</th><th>Markedness</th></tr>
 <tr><td>Original</td><td>0.686046511627907</td><td>0.5270337301587301</td><td>0.5576696298984035</td><td>1.3255813953488371</td><td>0.9595447400764463</td><td>0.3774513362255471</td><td>0.6837988142924258</td></tr>
-<tr><td>SMOTE</td><td>0.7906976744186046</td><td>0.7442956349206349</td><td>0.7305271228159844</td><td>1.0116279069767442</td><td>0.9011156675080744</td><td>0.6658636570044298</td><td>0.6466260441220577</td></tr>
-<tr><td>RandomOverSampler</td><td>0.7674418604651163</td><td>0.7348710317460317</td><td>0.7141191611779847</td><td>0.8372093023255814</td><td>0.7171544106019833</td><td>0.6519140746501337</td><td>0.6089305442073211</td></tr>
-<tr><td>RandomUnderSampler</td><td>0.6627906976744186</td><td>0.6480654761904762</td><td>0.6059473864270667</td><td>1.4883720930232558</td><td>1.1638645510133043</td><td>0.5369091967599019</td><td>0.4688993377391557</td></tr>
+<tr><td>SMOTE</td><td>0.7674418604651163</td><td>0.7550099206349206</td><td>0.7241312741312742</td><td>1.0</td><td>0.8568513566200118</td><td>0.6701437867778581</td><td>0.6151943997185332</td></tr>
+<tr><td>RandomOverSampler</td><td>0.7558139534883721</td><td>0.7175595238095238</td><td>0.6932933167689266</td><td>0.8488372093023255</td><td>0.7940361925649057</td><td>0.6329403149033618</td><td>0.5919586376059589</td></tr>
+<tr><td>RandomUnderSampler</td><td>0.5581395348837209</td><td>0.6098710317460317</td><td>0.5501117066332286</td><td>2.5930232558139537</td><td>1.1454379615632897</td><td>0.46962323766081515</td><td>0.4488503279278842</td></tr>
 </table>
 <h3>Per-class Recall</h3>
 <table border="1" cellpadding="6" cellspacing="0">
@@ -163,31 +163,31 @@
 <td>0.6875</td>
 </tr>
 <tr><td>SMOTE</td>
+<td>0.7333333333333333</td>
 <td>0.7777777777777778</td>
-<td>0.8333333333333334</td>
-<td>0.42857142857142855</td>
+<td>0.5714285714285714</td>
 <td>0.9375</td>
 </tr>
 <tr><td>RandomOverSampler</td>
-<td>0.7777777777777778</td>
-<td>0.7777777777777778</td>
-<td>0.5714285714285714</td>
-<td>0.8125</td>
+<td>0.7333333333333333</td>
+<td>0.8333333333333334</td>
+<td>0.42857142857142855</td>
+<td>0.875</td>
 </tr>
 <tr><td>RandomUnderSampler</td>
-<td>0.6666666666666666</td>
-<td>0.6666666666666666</td>
+<td>0.4444444444444444</td>
+<td>0.6111111111111112</td>
 <td>0.5714285714285714</td>
-<td>0.6875</td>
+<td>0.8125</td>
 </tr>
 </table>
 <h2>Model: svm</h2>
 <table border="1" cellpadding="6" cellspacing="0">
 <tr><th>Strategy</th><th>Accuracy</th><th>Balanced Accuracy</th><th>F1 (macro)</th><th>MSE</th><th>Log Loss</th><th>Informedness</th><th>Markedness</th></tr>
 <tr><td>Original</td><td>0.6511627906976745</td><td>0.43333333333333335</td><td>0.4495114942528736</td><td>1.430232558139535</td><td>0.7437005698524655</td><td>0.2553537268565963</td><td>0.46168280974311926</td></tr>
-<tr><td>SMOTE</td><td>0.6976744186046512</td><td>0.617906746031746</td><td>0.628015350877193</td><td>1.255813953488372</td><td>0.7423871157414397</td><td>0.4915080235294694</td><td>0.5337536506286507</td></tr>
-<tr><td>RandomOverSampler</td><td>0.7093023255813954</td><td>0.6050595238095238</td><td>0.6404831000341413</td><td>1.0813953488372092</td><td>0.7504922630047751</td><td>0.4733281758211158</td><td>0.5906158055416046</td></tr>
-<tr><td>RandomUnderSampler</td><td>0.5697674418604651</td><td>0.5314980158730158</td><td>0.5055318322981366</td><td>1.627906976744186</td><td>1.107761952568019</td><td>0.39126523705602445</td><td>0.3633208525345622</td></tr>
+<tr><td>SMOTE</td><td>0.7325581395348837</td><td>0.6512400793650794</td><td>0.6631889044380466</td><td>1.0930232558139534</td><td>0.7467649219123168</td><td>0.5400959937592409</td><td>0.5738070244119196</td></tr>
+<tr><td>RandomOverSampler</td><td>0.7093023255813954</td><td>0.5749007936507936</td><td>0.6126700550871961</td><td>1.1162790697674418</td><td>0.7620664448233652</td><td>0.44074835527501116</td><td>0.5838322351692342</td></tr>
+<tr><td>RandomUnderSampler</td><td>0.5813953488372093</td><td>0.4267361111111111</td><td>0.43724030276486303</td><td>1.9186046511627908</td><td>1.0894569403822612</td><td>0.2553323164966306</td><td>0.31842215139869645</td></tr>
 <tr><td>ClassWeights</td><td>0.686046511627907</td><td>0.573859126984127</td><td>0.5939460113295876</td><td>1.3488372093023255</td><td>0.7444456199660082</td><td>0.4401422286780308</td><td>0.5294427637666336</td></tr>
 </table>
 <h3>Per-class Recall</h3>
@@ -205,21 +205,21 @@
 <td>0.5</td>
 </tr>
 <tr><td>SMOTE</td>
-<td>0.8</td>
-<td>0.5555555555555556</td>
+<td>0.8222222222222222</td>
+<td>0.6666666666666666</td>
 <td>0.42857142857142855</td>
 <td>0.6875</td>
 </tr>
 <tr><td>RandomOverSampler</td>
-<td>0.8666666666666667</td>
+<td>0.8888888888888888</td>
 <td>0.5</td>
-<td>0.42857142857142855</td>
+<td>0.2857142857142857</td>
 <td>0.625</td>
 </tr>
 <tr><td>RandomUnderSampler</td>
-<td>0.5555555555555556</td>
-<td>0.7222222222222222</td>
-<td>0.2857142857142857</td>
+<td>0.7555555555555555</td>
+<td>0.3888888888888889</td>
+<td>0.0</td>
 <td>0.5625</td>
 </tr>
 <tr><td>ClassWeights</td>

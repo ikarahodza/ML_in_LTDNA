@@ -76,12 +76,15 @@ X_train, X_test, y_train, y_test, train_idx, test_idx = train_test_split(
     random_state=RANDOM_SEED
 )
 
-def train_svm_pipeline(X_train, y_train, X_test, y_test, feature_names, strategy_name="Original", class_weight=None):
-    # Scale features for SVM (distance-based algorithm)
-    scaler = StandardScaler()
-    X_train_scaled = scaler.fit_transform(X_train)
-    X_test_scaled = scaler.transform(X_test)
+# Scale before resampling: StandardScaler is fit once on the raw training fold, and
+# all resampling strategies (SMOTE, RandomOverSampler, RandomUnderSampler) operate on
+# the already-scaled features, so SMOTE's nearest-neighbour distances are computed in
+# standardised space rather than being dominated by features with larger raw ranges.
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
 
+def train_svm_pipeline(X_train_scaled, y_train, X_test_scaled, y_test, feature_names, strategy_name="Original", class_weight=None):
     model = SVC(
         C=1.0,
         kernel='rbf',
@@ -160,11 +163,11 @@ def train_svm_pipeline(X_train, y_train, X_test, y_test, feature_names, strategy
     return model, assets, X_test_scaled
 
 strategies = {
-    "Original": (X_train, y_train, None),
-    "SMOTE": SMOTE(random_state=RANDOM_SEED).fit_resample(X_train, y_train) + (None,),
-    "RandomOverSampler": RandomOverSampler(random_state=RANDOM_SEED).fit_resample(X_train, y_train) + (None,),
-    "RandomUnderSampler": RandomUnderSampler(random_state=RANDOM_SEED).fit_resample(X_train, y_train) + (None,),
-    "ClassWeights": (X_train, y_train, 'balanced'),
+    "Original": (X_train_scaled, y_train, None),
+    "SMOTE": SMOTE(random_state=RANDOM_SEED).fit_resample(X_train_scaled, y_train) + (None,),
+    "RandomOverSampler": RandomOverSampler(random_state=RANDOM_SEED).fit_resample(X_train_scaled, y_train) + (None,),
+    "RandomUnderSampler": RandomUnderSampler(random_state=RANDOM_SEED).fit_resample(X_train_scaled, y_train) + (None,),
+    "ClassWeights": (X_train_scaled, y_train, 'balanced'),
 }
 
 models = {}
@@ -172,10 +175,10 @@ assets = {}
 X_test_scaled_by_strategy = {}
 for name, (X_tr, y_tr, class_weight) in strategies.items():
     print(f"\n==== Running strategy: {name} ====")
-    model, asset, X_test_scaled = train_svm_pipeline(X_tr, y_tr, X_test, y_test, X.columns.tolist(), strategy_name=name, class_weight=class_weight)
+    model, asset, X_test_scaled_out = train_svm_pipeline(X_tr, y_tr, X_test_scaled, y_test, X.columns.tolist(), strategy_name=name, class_weight=class_weight)
     models[name] = model
     assets[name] = asset
-    X_test_scaled_by_strategy[name] = X_test_scaled
+    X_test_scaled_by_strategy[name] = X_test_scaled_out
 
 def generate_html_report(results, class_names, output_path=None, assets=None):
     if output_path is None:

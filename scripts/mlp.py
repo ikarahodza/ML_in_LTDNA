@@ -78,12 +78,15 @@ X_train, X_test, y_train, y_test, train_idx, test_idx = train_test_split(
 
 # Use shared helpers from `helper_functions.py` as `hf`
 
-def train_mlp_pipeline(X_train, y_train, X_test, y_test, feature_names, strategy_name="Original"):
-    # Scale features for MLP (distance-based algorithm)
-    scaler = StandardScaler()
-    X_train_scaled = scaler.fit_transform(X_train)
-    X_test_scaled = scaler.transform(X_test)
-    
+# Scale before resampling: StandardScaler is fit once on the raw training fold, and
+# all resampling strategies (SMOTE, RandomOverSampler, RandomUnderSampler) operate on
+# the already-scaled features, so SMOTE's nearest-neighbour distances are computed in
+# standardised space rather than being dominated by features with larger raw ranges.
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+
+def train_mlp_pipeline(X_train_scaled, y_train, X_test_scaled, y_test, feature_names, strategy_name="Original"):
     model = MLPClassifier(
         hidden_layer_sizes=(100, 50),
         activation='relu',
@@ -163,10 +166,10 @@ def train_mlp_pipeline(X_train, y_train, X_test, y_test, feature_names, strategy
     return model, assets, X_test_scaled
 
 strategies = {
-    "Original": (X_train, y_train),
-    "SMOTE": SMOTE(random_state=RANDOM_SEED).fit_resample(X_train, y_train),
-    "RandomOverSampler": RandomOverSampler(random_state=RANDOM_SEED).fit_resample(X_train, y_train),
-    "RandomUnderSampler": RandomUnderSampler(random_state=RANDOM_SEED).fit_resample(X_train, y_train),
+    "Original": (X_train_scaled, y_train),
+    "SMOTE": SMOTE(random_state=RANDOM_SEED).fit_resample(X_train_scaled, y_train),
+    "RandomOverSampler": RandomOverSampler(random_state=RANDOM_SEED).fit_resample(X_train_scaled, y_train),
+    "RandomUnderSampler": RandomUnderSampler(random_state=RANDOM_SEED).fit_resample(X_train_scaled, y_train),
 }
 
 models = {}
@@ -174,10 +177,10 @@ assets = {}
 X_test_scaled_by_strategy = {}
 for name, (X_tr, y_tr) in strategies.items():
     print(f"\n==== Running strategy: {name} ====")
-    model, asset, X_test_scaled = train_mlp_pipeline(X_tr, y_tr, X_test, y_test, X.columns.tolist(), strategy_name=name)
+    model, asset, X_test_scaled_out = train_mlp_pipeline(X_tr, y_tr, X_test_scaled, y_test, X.columns.tolist(), strategy_name=name)
     models[name] = model
     assets[name] = asset
-    X_test_scaled_by_strategy[name] = X_test_scaled
+    X_test_scaled_by_strategy[name] = X_test_scaled_out
 
 def generate_html_report(results, class_names, output_path=None, assets=None):
     if output_path is None:

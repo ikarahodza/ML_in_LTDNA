@@ -17,11 +17,19 @@ StratifiedGroupKFold (group = comp) instead of plain stratified train_test_split
 the same 10 seeds used everywhere else in the project, and reports whether balanced
 accuracy drops and whether the model ranking is preserved.
 
+A second, stricter check uses `components.csv`'s `blk` column, which partitions all 426
+signals into 4 groups by capillary-run/injection boundary (sizes 64/68/167/127). For
+each seed, every model is evaluated with leave-one-block-out (train on 3 blocks, test on
+the held-out block, for all 4 blocks), and balanced accuracy is computed once over the
+pooled out-of-fold predictions across the full dataset. This is coarser and more
+conservative than the locus-grouped check above and is the closest available proxy to a
+profile-level held-out split (no true profile identifier exists in this dataset).
+
 This is NOT a full re-run of the paper's pipeline (all 9 models x 5 strategies x 10
 seeds, SHAP/DiCE/calibration/conformal). It is a scoped robustness check: same 4
 best-strategy configurations already headlined in the paper, same 10 seeds, same model
 hyperparameters, only the split changed from "random, signal-level" to
-"StratifiedGroupKFold, locus-level".
+"StratifiedGroupKFold, locus-level" and, separately, "leave-one-block-out".
 """
 import os
 import warnings
@@ -72,9 +80,10 @@ def load_data():
     le = LabelEncoder()
     y = le.fit_transform(df['Classification'])
     groups = comp['comp'].values
+    blocks = comp['blk'].values
     X = df.drop(columns=['sample', 'Classification'])
     X = X.select_dtypes(include=[np.number])
-    return X, y, groups, le
+    return X, y, groups, blocks, le
 
 
 def grouped_split(X, y, groups, seed, n_splits=5):
@@ -82,6 +91,14 @@ def grouped_split(X, y, groups, seed, n_splits=5):
     sgkf = StratifiedGroupKFold(n_splits=n_splits, shuffle=True, random_state=seed)
     train_idx, test_idx = next(sgkf.split(X, y, groups=groups))
     return train_idx, test_idx
+
+
+def lobo_splits(blocks):
+    """Leave-one-block-out: yield (block_id, train_idx, test_idx) for each of the 4 blocks."""
+    for b in sorted(set(blocks)):
+        test_idx = np.where(blocks == b)[0]
+        train_idx = np.where(blocks != b)[0]
+        yield b, train_idx, test_idx
 
 
 def safe_smote(X_tr, y_tr, seed):
@@ -112,7 +129,7 @@ def run_tabpfn(X, y, train_idx, test_idx, seed):
                             random_state=seed, memory_saving_mode=True)
     clf.fit(X_tr, y_tr)
     y_pred = clf.predict(X_te)
-    return balanced_accuracy_score(y_te, y_pred)
+    return y_te, y_pred
 
 
 def run_extratrees_smote(X, y, train_idx, test_idx, seed):
@@ -123,7 +140,7 @@ def run_extratrees_smote(X, y, train_idx, test_idx, seed):
                                   random_state=seed, n_jobs=-1)
     model.fit(X_tr_res, y_tr_res)
     y_pred = model.predict(X_te)
-    return balanced_accuracy_score(y_te, y_pred)
+    return y_te, y_pred
 
 
 def run_randomforest_smote(X, y, train_idx, test_idx, seed):
@@ -134,7 +151,7 @@ def run_randomforest_smote(X, y, train_idx, test_idx, seed):
                                     n_jobs=-1, class_weight=None)
     model.fit(X_tr_res, y_tr_res)
     y_pred = model.predict(X_te)
-    return balanced_accuracy_score(y_te, y_pred)
+    return y_te, y_pred
 
 
 def run_lightgbm_smote(X, y, train_idx, test_idx, groups, seed):
@@ -158,14 +175,41 @@ def run_lightgbm_smote(X, y, train_idx, test_idx, groups, seed):
     model.fit(X_tr_res, y_tr_res, eval_set=[(X_val, y_val)],
               callbacks=[lgb.early_stopping(stopping_rounds=50, verbose=False)])
     y_pred = model.predict(X_te)
-    return balanced_accuracy_score(y_te, y_pred)
+    return y_te, y_pred
+
+
+def run_lobo(model_fn, X, y, blocks, seed, groups=None):
+    """Leave-one-block-out: pool out-of-fold predictions across all 4 blocks, then
+    compute a single balanced accuracy over the full dataset (as in the mentor's
+    sens.py LeaveOneGroupOut check, but reusing this script's actual headline
+    pipelines, resampling, and seeds instead of unresampled ET/RF only)."""
+    y_true_all = np.empty(len(y), dtype=y.dtype)
+    y_pred_all = np.empty(len(y), dtype=y.dtype)
+    for _, train_idx, test_idx in lobo_splits(blocks):
+        if groups is not None:
+            y_te, y_pred = model_fn(X, y, train_idx, test_idx, groups, seed)
+        else:
+            y_te, y_pred = model_fn(X, y, train_idx, test_idx, seed)
+        y_true_all[test_idx] = y_te
+        y_pred_all[test_idx] = y_pred
+    return balanced_accuracy_score(y_true_all, y_pred_all)
+
+
+MODEL_FNS = {
+    'TabPFN (Class Weights)': (run_tabpfn, False),
+    'ExtraTrees (SMOTE)': (run_extratrees_smote, False),
+    'Random Forest (SMOTE)': (run_randomforest_smote, False),
+    'LightGBM (SMOTE)': (run_lightgbm_smote, True),
+}
 
 
 def main():
-    X, y, groups, le = load_data()
-    print(f"Loaded {len(X)} signals, {X.shape[1]} features, {len(set(groups))} locus groups")
+    X, y, groups, blocks, le = load_data()
+    print(f"Loaded {len(X)} signals, {X.shape[1]} features, {len(set(groups))} locus groups, "
+          f"{len(set(blocks))} blocks (sizes: {sorted(Counter(blocks).values())})")
 
     results = {name: [] for name in ORIGINAL}
+    lobo_results = {name: [] for name in ORIGINAL}
 
     for seed in SEEDS:
         print(f"\n=== seed {seed} ===")
@@ -174,38 +218,44 @@ def main():
               f"(groups: train={len(set(groups[train_idx]))}, test={len(set(groups[test_idx]))}, "
               f"overlap={len(set(groups[train_idx]) & set(groups[test_idx]))})")
 
-        ba_tabpfn = run_tabpfn(X, y, train_idx, test_idx, seed)
-        print(f"TabPFN (Class Weights):   BA={ba_tabpfn:.4f}")
-        results['TabPFN (Class Weights)'].append(ba_tabpfn)
+        for name, (fn, needs_groups) in MODEL_FNS.items():
+            if needs_groups:
+                y_te, y_pred = fn(X, y, train_idx, test_idx, groups, seed)
+            else:
+                y_te, y_pred = fn(X, y, train_idx, test_idx, seed)
+            ba = balanced_accuracy_score(y_te, y_pred)
+            print(f"{name:28s} (grouped)  BA={ba:.4f}")
+            results[name].append(ba)
 
-        ba_et = run_extratrees_smote(X, y, train_idx, test_idx, seed)
-        print(f"ExtraTrees (SMOTE):       BA={ba_et:.4f}")
-        results['ExtraTrees (SMOTE)'].append(ba_et)
-
-        ba_rf = run_randomforest_smote(X, y, train_idx, test_idx, seed)
-        print(f"Random Forest (SMOTE):    BA={ba_rf:.4f}")
-        results['Random Forest (SMOTE)'].append(ba_rf)
-
-        ba_lgbm = run_lightgbm_smote(X, y, train_idx, test_idx, groups, seed)
-        print(f"LightGBM (SMOTE):         BA={ba_lgbm:.4f}")
-        results['LightGBM (SMOTE)'].append(ba_lgbm)
+            ba_lobo = run_lobo(fn, X, y, blocks, seed, groups=groups if needs_groups else None)
+            print(f"{name:28s} (lobo)     BA={ba_lobo:.4f}")
+            lobo_results[name].append(ba_lobo)
 
     print(f"\n{'='*70}")
-    print("Grouped (locus-safe) vs. original (signal-level) split, 10-seed mean +/- SD")
+    print("Grouped (locus-safe) vs. leave-one-block-out vs. original (signal-level) split, "
+          "10-seed mean +/- SD")
     print(f"{'='*70}")
     rows = []
-    for name, scores in results.items():
+    for name in ORIGINAL:
+        scores = results[name]
+        lobo_scores = lobo_results[name]
         grouped_mean, grouped_std = np.mean(scores), np.std(scores, ddof=1)
+        lobo_mean, lobo_std = np.mean(lobo_scores), np.std(lobo_scores, ddof=1)
         orig_mean, orig_std = ORIGINAL[name]
         delta = orig_mean - grouped_mean
+        delta_lobo = orig_mean - lobo_mean
         print(f"{name:28s}  grouped={grouped_mean:.3f}+/-{grouped_std:.3f}  "
-              f"original={orig_mean:.3f}+/-{orig_std:.3f}  delta={delta:+.3f}")
+              f"lobo={lobo_mean:.3f}+/-{lobo_std:.3f}  "
+              f"original={orig_mean:.3f}+/-{orig_std:.3f}  "
+              f"delta_grouped={delta:+.3f}  delta_lobo={delta_lobo:+.3f}")
         rows.append({
             'model': name,
             'grouped_ba_mean': grouped_mean, 'grouped_ba_std': grouped_std,
+            'lobo_ba_mean': lobo_mean, 'lobo_ba_std': lobo_std,
             'original_ba_mean': orig_mean, 'original_ba_std': orig_std,
-            'delta': delta,
+            'delta_grouped': delta, 'delta_lobo': delta_lobo,
             'per_seed_grouped_ba': scores,
+            'per_seed_lobo_ba': lobo_scores,
         })
 
     out = pd.DataFrame(rows)
@@ -216,9 +266,12 @@ def main():
 
     ranking_orig = sorted(ORIGINAL, key=lambda k: ORIGINAL[k][0], reverse=True)
     ranking_grouped = sorted(results, key=lambda k: np.mean(results[k]), reverse=True)
+    ranking_lobo = sorted(lobo_results, key=lambda k: np.mean(lobo_results[k]), reverse=True)
     print(f"\nOriginal ranking:  {ranking_orig}")
     print(f"Grouped ranking:   {ranking_grouped}")
-    print(f"Ranking preserved: {ranking_orig == ranking_grouped}")
+    print(f"LOBO ranking:      {ranking_lobo}")
+    print(f"Ranking preserved (grouped): {ranking_orig == ranking_grouped}")
+    print(f"Ranking preserved (lobo):    {ranking_orig == ranking_lobo}")
 
 
 if __name__ == '__main__':

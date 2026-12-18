@@ -1,0 +1,132 @@
+
+============================================================
+Running SVM with MIX dataset
+Random Seed: 1213
+Results folder: Mix_Results_PoI
+Data file: Input_Data-Mix-train.csv
+============================================================
+
+
+==== Running strategy: Original ====
+
+Original - Accuracy: 0.6395, Balanced Acc: 0.4177, F1-macro: 0.4312
+Saved confusion matrix: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_1213\figures\confusion_matrix_svm_original.png
+Saved predictions: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_1213\data\predictions_svm_original.csv
+Saved error analysis: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_1213\data\error_analysis_svm_original.csv (31 misclassifications)
+Saved ROC curves: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_1213\figures\roc_curves_svm_original.png
+Saved precision-recall curves: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_1213\figures\pr_curves_svm_original.png
+Model saved to: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_1213\models\model_svm_original.pkl
+
+==== Running strategy: SMOTE ====
+
+SMOTE - Accuracy: 0.6744, Balanced Acc: 0.6754, F1-macro: 0.6511
+Saved confusion matrix: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_1213\figures\confusion_matrix_svm_smote.png
+Saved predictions: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_1213\data\predictions_svm_smote.csv
+Saved error analysis: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_1213\data\error_analysis_svm_smote.csv (28 misclassifications)
+Saved ROC curves: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_1213\figures\roc_curves_svm_smote.png
+Saved precision-recall curves: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_1213\figures\pr_curves_svm_smote.png
+Model saved to: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_1213\models\model_svm_smote.pkl
+
+==== Running strategy: RandomOverSampler ====
+
+RandomOverSampler - Accuracy: 0.7326, Balanced Acc: 0.6748, F1-macro: 0.6915
+Saved confusion matrix: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_1213\figures\confusion_matrix_svm_randomoversampler.png
+Saved predictions: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_1213\data\predictions_svm_randomoversampler.csv
+Saved error analysis: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_1213\data\error_analysis_svm_randomoversampler.csv (23 misclassifications)
+Saved ROC curves: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_1213\figures\roc_curves_svm_randomoversampler.png
+Saved precision-recall curves: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_1213\figures\pr_curves_svm_randomoversampler.png
+Model saved to: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_1213\models\model_svm_randomoversampler.pkl
+
+==== Running strategy: RandomUnderSampler ====
+
+RandomUnderSampler - Accuracy: 0.6163, Balanced Acc: 0.5522, F1-macro: 0.5501
+Saved confusion matrix: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_1213\figures\confusion_matrix_svm_randomundersampler.png
+Saved predictions: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_1213\data\predictions_svm_randomundersampler.csv
+Saved error analysis: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_1213\data\error_analysis_svm_randomundersampler.csv (33 misclassifications)
+Saved ROC curves: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_1213\figures\roc_curves_svm_randomundersampler.png
+Saved precision-recall curves: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_1213\figures\pr_curves_svm_randomundersampler.png
+Model saved to: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_1213\models\model_svm_randomundersampler.pkl
+
+==== Running strategy: ClassWeights ====
+
+ClassWeights - Accuracy: 0.6744, Balanced Acc: 0.6470, F1-macro: 0.6420
+Saved confusion matrix: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_1213\figures\confusion_matrix_svm_classweights.png
+Saved predictions: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_1213\data\predictions_svm_classweights.csv
+Saved error analysis: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_1213\data\error_analysis_svm_classweights.csv (28 misclassifications)
+Saved ROC curves: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_1213\figures\roc_curves_svm_classweights.png
+Saved precision-recall curves: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_1213\figures\pr_curves_svm_classweights.png
+Model saved to: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_1213\models\model_svm_classweights.pkl
+Generated model HTML report: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_1213\reports\comparison_report_svm.html
+Appended results for model 'svm' to C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_1213\reports\combined_results.json
+Generated combined HTML report (fallback): C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_1213\reports\combined_report_all_models.html
+
+============================================================
+SVM TRAINING COMPLETE
+============================================================
+
+Results Summary:
+
+Original:
+  Accuracy: 0.6395
+  Balanced Accuracy: 0.4177
+  F1 (macro): 0.4312
+  MSE: 1.5000
+  MAE: 0.6628
+
+  Per-Class Metrics:
+    Allele               - Precision: 0.6056, Recall: 0.9556, F1: 0.7414, Support: 45
+    Back_Stutter         - Precision: 0.7143, Recall: 0.2778, F1: 0.4000, Support: 18
+    Forward_Stutter      - Precision: 0.0000, Recall: 0.0000, F1: 0.0000, Support: 7
+    Pull_Up              - Precision: 0.8750, Recall: 0.4375, F1: 0.5833, Support: 16
+
+SMOTE:
+  Accuracy: 0.6744
+  Balanced Accuracy: 0.6754
+  F1 (macro): 0.6511
+  MSE: 1.1860
+  MAE: 0.5581
+
+  Per-Class Metrics:
+    Allele               - Precision: 0.7209, Recall: 0.6889, F1: 0.7045, Support: 45
+    Back_Stutter         - Precision: 0.6111, Recall: 0.6111, F1: 0.6111, Support: 18
+    Forward_Stutter      - Precision: 0.4545, Recall: 0.7143, F1: 0.5556, Support: 7
+    Pull_Up              - Precision: 0.7857, Recall: 0.6875, F1: 0.7333, Support: 16
+
+RandomOverSampler:
+  Accuracy: 0.7326
+  Balanced Accuracy: 0.6748
+  F1 (macro): 0.6915
+  MSE: 0.7791
+  MAE: 0.4070
+
+  Per-Class Metrics:
+    Allele               - Precision: 0.7400, Recall: 0.8222, F1: 0.7789, Support: 45
+    Back_Stutter         - Precision: 0.6250, Recall: 0.5556, F1: 0.5882, Support: 18
+    Forward_Stutter      - Precision: 0.5714, Recall: 0.5714, F1: 0.5714, Support: 7
+    Pull_Up              - Precision: 0.9231, Recall: 0.7500, F1: 0.8276, Support: 16
+
+RandomUnderSampler:
+  Accuracy: 0.6163
+  Balanced Accuracy: 0.5522
+  F1 (macro): 0.5501
+  MSE: 1.5000
+  MAE: 0.6860
+
+  Per-Class Metrics:
+    Allele               - Precision: 0.6538, Recall: 0.7556, F1: 0.7010, Support: 45
+    Back_Stutter         - Precision: 0.6154, Recall: 0.4444, F1: 0.5161, Support: 18
+    Forward_Stutter      - Precision: 0.3077, Recall: 0.5714, F1: 0.4000, Support: 7
+    Pull_Up              - Precision: 0.8750, Recall: 0.4375, F1: 0.5833, Support: 16
+
+ClassWeights:
+  Accuracy: 0.6744
+  Balanced Accuracy: 0.6470
+  F1 (macro): 0.6420
+  MSE: 1.1744
+  MAE: 0.5465
+
+  Per-Class Metrics:
+    Allele               - Precision: 0.7273, Recall: 0.7111, F1: 0.7191, Support: 45
+    Back_Stutter         - Precision: 0.5882, Recall: 0.5556, F1: 0.5714, Support: 18
+    Forward_Stutter      - Precision: 0.5714, Recall: 0.5714, F1: 0.5714, Support: 7
+    Pull_Up              - Precision: 0.6667, Recall: 0.7500, F1: 0.7059, Support: 16

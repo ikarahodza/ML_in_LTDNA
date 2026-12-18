@@ -1,0 +1,109 @@
+
+============================================================
+Running MLPClassifier with MIX dataset
+Random Seed: 789
+Results folder: Mix_Results_PoI
+Data file: Input_Data-Mix-train.csv
+============================================================
+
+
+==== Running strategy: Original ====
+
+Original - Accuracy: 0.8605, Balanced Acc: 0.7173, F1-macro: 0.7259
+Saved confusion matrix: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_789\figures\confusion_matrix_mlp_original.png
+Saved predictions: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_789\data\predictions_mlp_original.csv
+Saved error analysis: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_789\data\error_analysis_mlp_original.csv (12 misclassifications)
+Saved ROC curves: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_789\figures\roc_curves_mlp_original.png
+Saved precision-recall curves: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_789\figures\pr_curves_mlp_original.png
+Model saved to: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_789\models\model_mlp_original.pkl
+
+==== Running strategy: SMOTE ====
+
+SMOTE - Accuracy: 0.8023, Balanced Acc: 0.7499, F1-macro: 0.7395
+Saved confusion matrix: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_789\figures\confusion_matrix_mlp_smote.png
+Saved predictions: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_789\data\predictions_mlp_smote.csv
+Saved error analysis: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_789\data\error_analysis_mlp_smote.csv (17 misclassifications)
+Saved ROC curves: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_789\figures\roc_curves_mlp_smote.png
+Saved precision-recall curves: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_789\figures\pr_curves_mlp_smote.png
+Model saved to: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_789\models\model_mlp_smote.pkl
+
+==== Running strategy: RandomOverSampler ====
+
+RandomOverSampler - Accuracy: 0.8140, Balanced Acc: 0.7554, F1-macro: 0.7478
+Saved confusion matrix: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_789\figures\confusion_matrix_mlp_randomoversampler.png
+Saved predictions: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_789\data\predictions_mlp_randomoversampler.csv
+Saved error analysis: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_789\data\error_analysis_mlp_randomoversampler.csv (16 misclassifications)
+Saved ROC curves: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_789\figures\roc_curves_mlp_randomoversampler.png
+Saved precision-recall curves: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_789\figures\pr_curves_mlp_randomoversampler.png
+Model saved to: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_789\models\model_mlp_randomoversampler.pkl
+
+==== Running strategy: RandomUnderSampler ====
+
+RandomUnderSampler - Accuracy: 0.6744, Balanced Acc: 0.5901, F1-macro: 0.5840
+Saved confusion matrix: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_789\figures\confusion_matrix_mlp_randomundersampler.png
+Saved predictions: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_789\data\predictions_mlp_randomundersampler.csv
+Saved error analysis: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_789\data\error_analysis_mlp_randomundersampler.csv (28 misclassifications)
+Saved ROC curves: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_789\figures\roc_curves_mlp_randomundersampler.png
+Saved precision-recall curves: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_789\figures\pr_curves_mlp_randomundersampler.png
+Model saved to: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_789\models\model_mlp_randomundersampler.pkl
+Generated model HTML report: C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_789\reports\comparison_report_mlp.html
+Appended results for model 'mlp' to C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_789\reports\combined_results.json
+Generated combined HTML report (fallback): C:\Users\DT User\Documents\GitHub\ML_in_LTDNA\Mix_Results_PoI\seed_789\reports\combined_report_all_models.html
+
+============================================================
+MLP TRAINING COMPLETE
+============================================================
+
+Results Summary:
+
+Original:
+  Accuracy: 0.8605
+  Balanced Accuracy: 0.7173
+  F1 (macro): 0.7259
+  MSE: 0.3372
+  MAE: 0.1977
+
+  Per-Class Metrics:
+    Allele               - Precision: 0.8600, Recall: 0.9556, F1: 0.9053, Support: 45
+    Back_Stutter         - Precision: 0.7895, Recall: 0.8333, F1: 0.8108, Support: 18
+    Forward_Stutter      - Precision: 1.0000, Recall: 0.1429, F1: 0.2500, Support: 7
+    Pull_Up              - Precision: 0.9375, Recall: 0.9375, F1: 0.9375, Support: 16
+
+SMOTE:
+  Accuracy: 0.8023
+  Balanced Accuracy: 0.7499
+  F1 (macro): 0.7395
+  MSE: 0.5233
+  MAE: 0.2907
+
+  Per-Class Metrics:
+    Allele               - Precision: 0.8780, Recall: 0.8000, F1: 0.8372, Support: 45
+    Back_Stutter         - Precision: 0.6818, Recall: 0.8333, F1: 0.7500, Support: 18
+    Forward_Stutter      - Precision: 0.5000, Recall: 0.4286, F1: 0.4615, Support: 7
+    Pull_Up              - Precision: 0.8824, Recall: 0.9375, F1: 0.9091, Support: 16
+
+RandomOverSampler:
+  Accuracy: 0.8140
+  Balanced Accuracy: 0.7554
+  F1 (macro): 0.7478
+  MSE: 0.3837
+  MAE: 0.2442
+
+  Per-Class Metrics:
+    Allele               - Precision: 0.9024, Recall: 0.8222, F1: 0.8605, Support: 45
+    Back_Stutter         - Precision: 0.6522, Recall: 0.8333, F1: 0.7317, Support: 18
+    Forward_Stutter      - Precision: 0.5000, Recall: 0.4286, F1: 0.4615, Support: 7
+    Pull_Up              - Precision: 0.9375, Recall: 0.9375, F1: 0.9375, Support: 16
+
+RandomUnderSampler:
+  Accuracy: 0.6744
+  Balanced Accuracy: 0.5901
+  F1 (macro): 0.5840
+  MSE: 1.1395
+  MAE: 0.5581
+
+  Per-Class Metrics:
+    Allele               - Precision: 0.7826, Recall: 0.8000, F1: 0.7912, Support: 45
+    Back_Stutter         - Precision: 0.8000, Recall: 0.4444, F1: 0.5714, Support: 18
+    Forward_Stutter      - Precision: 0.2143, Recall: 0.4286, F1: 0.2857, Support: 7
+    Pull_Up              - Precision: 0.6875, Recall: 0.6875, F1: 0.6875, Support: 16
